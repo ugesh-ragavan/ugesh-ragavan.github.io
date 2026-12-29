@@ -5,15 +5,54 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
-    content="Ugesh Ragavan — Official Portfolio Gateway & Interactive Bento Hub. 4+ Years Data Engineer (Azure, Databricks, PySpark) & Creative Artist." />
+    content="Explore Ugesh Ragavan's portfolio gateway: Azure and Databricks data engineering, projects, and the Creator OS suite for film, art, music, and writing." />
   <meta name="author" content="Ugesh Ragavan" />
-  <title>Ugesh Ragavan // Engineer &amp; Creator Hub</title>
-  <link rel="shortcut icon" href="images/fav.png" type="image/png" />
+  <title>Ugesh Ragavan — Engineer &amp; Creator Portfolio Hub</title>
+  <link rel="canonical" href="https://ugesh-ragavan.github.io/home.html" />
+  <meta property="og:site_name" content="Ugesh Ragavan" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ugesh Ragavan — Engineer &amp; Creator Portfolio Hub" />
+  <meta property="og:description"
+    content="Azure &amp; Databricks data engineering portfolio alongside film, acrylic art, poetry, music, and interactive web projects." />
+  <meta property="og:image" content="images/fav_icon.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ugesh Ragavan — Engineer &amp; Creator Portfolio Hub" />
+  <meta name="twitter:description"
+    content="Azure &amp; Databricks data engineering portfolio alongside film, acrylic art, poetry, music, and interactive web projects." />
+  <meta name="twitter:image" content="images/fav_icon.jpg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="images/fav-32.png" />
+  <link rel="icon" type="image/png" sizes="256x256" href="images/fav.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Ugesh Ragavan",
+      "url": "https://ugesh-ragavan.github.io/",
+      "jobTitle": "Data Engineer & Multidisciplinary Creator",
+      "sameAs": [
+        "https://github.com/ugesh-ragavan",
+        "https://www.linkedin.com/in/ugeshr",
+        "https://www.youtube.com/@Ugesh.Ragavan",
+        "https://www.instagram.com/ugesh.ragavan/"
+      ]
+    }
+  </script>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('ugesh-portfolio-theme') === 'light') {
+          document.documentElement.classList.add('theme-light');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
+  <link rel="stylesheet" href="assets/portfolio-fx.css" />
 
   <style>
     :root {
@@ -183,13 +222,12 @@
       height: 8px;
       border-radius: 50%;
       background: var(--lime);
-      box-shadow: 0 0 12px var(--lime);
-      animation: pulseDot 1.8s ease-in-out infinite;
+      box-shadow: 0 0 8px rgba(57, 255, 20, 0.45);
     }
 
     @keyframes pulseDot {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.6; }
+      50% { transform: scale(1.2); opacity: 0.75; }
     }
 
     .ist-clock {
@@ -202,46 +240,81 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Persona Lens Segmented Control */
+    /* Persona Lens Segmented Control with Gliding Morph Pill */
     .lens-control {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
       padding: 4px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.045);
       border: 1px solid var(--border);
     }
 
+    .lens-glider {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      width: 48px;
+      border-radius: 8px;
+      pointer-events: none;
+      z-index: 0;
+      background: linear-gradient(135deg, rgba(0, 210, 255, 0.26), rgba(168, 85, 247, 0.3));
+      box-shadow: inset 0 0 0 1px rgba(0, 210, 255, 0.48), 0 0 18px rgba(0, 210, 255, 0.22);
+      transform: translate3d(4px, 0, 0);
+      transition:
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.32s ease,
+        box-shadow 0.32s ease;
+      will-change: transform, width;
+    }
+
+    .lens-control[data-active-lens="engineer"] .lens-glider {
+      background: linear-gradient(135deg, rgba(0, 210, 255, 0.32), rgba(37, 99, 235, 0.38));
+      box-shadow: inset 0 0 0 1px rgba(0, 210, 255, 0.72), 0 0 20px rgba(0, 210, 255, 0.32);
+    }
+
+    .lens-control[data-active-lens="creator"] .lens-glider {
+      background: linear-gradient(135deg, rgba(255, 123, 0, 0.36), rgba(255, 0, 127, 0.34));
+      box-shadow: inset 0 0 0 1px rgba(255, 123, 0, 0.72), 0 0 20px rgba(255, 0, 127, 0.28);
+    }
+
     .lens-btn {
+      position: relative;
+      z-index: 1;
       border: none;
       background: transparent;
       color: var(--text-secondary);
       font-family: var(--font-body);
       font-size: 0.77rem;
       font-weight: 700;
-      padding: 6px 13px;
+      padding: 6px 14px;
       border-radius: 8px;
       cursor: pointer;
-      transition: all 0.22s var(--spring);
+      white-space: nowrap;
+      transition: color 0.22s ease, transform 0.16s ease;
     }
 
     .lens-btn:hover { color: #ffffff; }
-
+    .lens-btn:active { transform: scale(0.95); }
     .lens-btn.active {
-      background: linear-gradient(135deg, rgba(0, 210, 255, 0.25), rgba(168, 85, 247, 0.28));
       color: #ffffff;
-      box-shadow: inset 0 0 0 1px rgba(0, 210, 255, 0.45), 0 0 16px rgba(0, 210, 255, 0.2);
     }
 
-    .lens-btn.active[data-lens="engineer"] {
-      background: linear-gradient(135deg, rgba(0, 210, 255, 0.3), rgba(37, 99, 235, 0.35));
-      box-shadow: inset 0 0 0 1px rgba(0, 210, 255, 0.65), 0 0 16px rgba(0, 210, 255, 0.28);
+    /* Smooth choreographed dimming when switching All / Engineer / Creator */
+    [data-persona] {
+      transition:
+        opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.36s ease;
     }
-
-    .lens-btn.active[data-lens="creator"] {
-      background: linear-gradient(135deg, rgba(255, 123, 0, 0.34), rgba(255, 0, 127, 0.32));
-      box-shadow: inset 0 0 0 1px rgba(255, 123, 0, 0.65), 0 0 16px rgba(255, 123, 0, 0.28);
+    [data-persona].lens-dimmed {
+      opacity: 0.28;
+      filter: grayscale(0.55) blur(0.4px);
+      transform: scale(0.975);
     }
 
     .bar-actions {
@@ -461,7 +534,6 @@
       height: 6px;
       border-radius: 50%;
       background: var(--lime);
-      animation: pulseDot 1.6s ease-in-out infinite;
     }
 
     .profile-name {
@@ -625,8 +697,17 @@
     }
 
     .pop-card:hover,
-    .pop-card:focus-visible {
+    .pop-card:focus-visible,
+    .pop-card.lens-active {
       z-index: 20;
+    }
+
+    .pop-card.lens-dimmed:hover,
+    .pop-card.lens-dimmed:focus-visible {
+      opacity: 1;
+      filter: none;
+      transform: scale(1);
+      z-index: 25;
     }
 
     /* 1. The Tilting 3D Isometric Floor / Pedestal Card Background */
@@ -664,7 +745,8 @@
     }
 
     .pop-card:hover .pop-bg::after,
-    .pop-card:focus-visible .pop-bg::after {
+    .pop-card:focus-visible .pop-bg::after,
+    .pop-card.lens-active .pop-bg::after {
       transform: translateX(65%);
     }
 
@@ -688,15 +770,17 @@
         inset 0 0 36px rgba(255, 123, 0, 0.18);
     }
 
-    /* The iconic floor-tilt transform on hover! */
+    /* The iconic floor-tilt transform on hover or lens switch! */
     .pop-card:hover .pop-bg,
-    .pop-card:focus-visible .pop-bg {
+    .pop-card:focus-visible .pop-bg,
+    .pop-card.lens-active .pop-bg {
       transform: perspective(480px) rotateX(40deg) scaleX(0.98);
       filter: brightness(1.18);
     }
 
     .pop-engineer:hover .pop-bg,
-    .pop-engineer:focus-visible .pop-bg {
+    .pop-engineer:focus-visible .pop-bg,
+    .pop-engineer.lens-active .pop-bg {
       border-color: var(--cyan);
       box-shadow:
         0 26px 60px rgba(0, 210, 255, 0.52),
@@ -705,7 +789,8 @@
     }
 
     .pop-creator:hover .pop-bg,
-    .pop-creator:focus-visible .pop-bg {
+    .pop-creator:focus-visible .pop-bg,
+    .pop-creator.lens-active .pop-bg {
       border-color: var(--orange);
       box-shadow:
         0 26px 60px rgba(255, 123, 0, 0.52),
@@ -741,7 +826,8 @@
     }
 
     .pop-card:hover .pop-pedestal,
-    .pop-card:focus-visible .pop-pedestal {
+    .pop-card:focus-visible .pop-pedestal,
+    .pop-card.lens-active .pop-pedestal {
       opacity: 1;
       transform: translateX(-50%) scale(1.06);
     }
@@ -761,7 +847,8 @@
     }
 
     .pop-card:hover .pop-top-bar,
-    .pop-card:focus-visible .pop-top-bar {
+    .pop-card:focus-visible .pop-top-bar,
+    .pop-card.lens-active .pop-top-bar {
       opacity: 0;
       transform: translateY(-10px);
     }
@@ -816,7 +903,8 @@
     }
 
     .pop-card:hover .pop-rest-label,
-    .pop-card:focus-visible .pop-rest-label {
+    .pop-card:focus-visible .pop-rest-label,
+    .pop-card.lens-active .pop-rest-label {
       opacity: 0;
       transform: translateY(8px);
     }
@@ -869,7 +957,8 @@
     }
 
     .pop-engineer:hover .pop-figure,
-    .pop-engineer:focus-visible .pop-figure {
+    .pop-engineer:focus-visible .pop-figure,
+    .pop-engineer.lens-active .pop-figure {
       transform: translateX(-50%) translateY(-34px) scale(1.26);
       filter:
         drop-shadow(0 24px 34px rgba(0, 0, 0, 0.85))
@@ -877,7 +966,8 @@
     }
 
     .pop-creator:hover .pop-figure,
-    .pop-creator:focus-visible .pop-figure {
+    .pop-creator:focus-visible .pop-figure,
+    .pop-creator.lens-active .pop-figure {
       transform: translateX(-50%) translateY(-34px) scale(1.26);
       filter:
         drop-shadow(0 24px 34px rgba(0, 0, 0, 0.85))
@@ -919,7 +1009,8 @@
     }
 
     .pop-card:hover .pop-figcaption,
-    .pop-card:focus-visible .pop-figcaption {
+    .pop-card:focus-visible .pop-figcaption,
+    .pop-card.lens-active .pop-figcaption {
       transform: perspective(500px) translateY(96%) rotateX(-12deg);
       opacity: 1;
     }
@@ -1689,6 +1780,145 @@
         scroll-behavior: auto !important;
       }
     }
+
+    /* Unified Theme Toggle & Complete Light Palette */
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease);
+    }
+    .theme-toggle-btn:hover {
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    html.theme-light {
+      color-scheme: light;
+      --bg: #f4f6fb;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --surface-hover: rgba(248, 250, 255, 0.98);
+      --border: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(15, 23, 42, 0.24);
+      --cyan: #0369a1;
+      --lime: #15803d;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #52607a;
+      --theme-glow-1: rgba(2, 132, 199, 0.14);
+      --theme-glow-2: rgba(236, 72, 153, 0.1);
+    }
+    html.theme-light header.command-bar {
+      background: rgba(244, 246, 251, 0.88);
+      border-bottom-color: rgba(15, 23, 42, 0.1);
+    }
+    html.theme-light .theme-toggle-btn,
+    html.theme-light .cmd-trigger,
+    html.theme-light .zerog-btn,
+    html.theme-light .lens-control {
+      background: rgba(15, 23, 42, 0.05);
+      border-color: rgba(15, 23, 42, 0.12);
+      color: var(--text);
+    }
+    html.theme-light .theme-toggle-btn:hover,
+    html.theme-light .cmd-trigger:hover,
+    html.theme-light .zerog-btn:hover {
+      background: rgba(15, 23, 42, 0.09);
+    }
+    html.theme-light .lens-btn { color: var(--text-secondary); }
+    html.theme-light .lens-btn:hover { color: var(--text); }
+    html.theme-light .lens-btn.active { color: #ffffff; }
+    html.theme-light .lens-glider {
+      background: #0f172a;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+    }
+    html.theme-light .lens-control[data-active-lens="engineer"] .lens-glider {
+      background: linear-gradient(135deg, #0369a1, #1d4ed8);
+      box-shadow: 0 4px 14px rgba(29, 78, 216, 0.28);
+    }
+    html.theme-light .lens-control[data-active-lens="creator"] .lens-glider {
+      background: linear-gradient(135deg, #ea580c, #db2777);
+      box-shadow: 0 4px 14px rgba(219, 39, 119, 0.25);
+    }
+    html.theme-light .profile-name {
+      background: linear-gradient(110deg, #0f172a 15%, #0369a1 75%, #0f172a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    html.theme-light .hire-badge {
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: rgba(5, 150, 105, 0.35);
+      box-shadow: none;
+    }
+    html.theme-light .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+    }
+    html.theme-light #scene3d { opacity: 0.25; }
+    html.theme-light .flagship-channel,
+    html.theme-light .dock-cell,
+    html.theme-light .dossier-resume,
+    html.theme-light .dossier-contact,
+    html.theme-light .spot-card {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+    html.theme-light .dock-cell:hover,
+    html.theme-light .flagship-channel:hover {
+      background: #ffffff;
+      border-color: rgba(2, 132, 199, 0.35);
+    }
+    html.theme-light .creative-dock {
+      background: rgba(241, 245, 249, 0.85);
+      border-color: rgba(15, 23, 42, 0.1);
+    }
+    html.theme-light .channel-row,
+    html.theme-light .social-link-card,
+    html.theme-light .quick-meta-pill {
+      color: var(--text);
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+    html.theme-light .cmd-dialog {
+      background: #ffffff;
+      color: var(--text);
+      border-color: rgba(15, 23, 42, 0.16);
+    }
+    html.theme-light .cmd-input { color: var(--text); }
+    html.theme-light .spotify-embed-wrap { background: #e2e8f0; }
+
+    /* Mobile performance: lighten expensive blur passes & keep touch targets comfortable */
+    @media (max-width: 720px) {
+      header.command-bar,
+      .spot-card,
+      .creative-dock,
+      .cmd-backdrop,
+      .pop-tag,
+      .pop-rest-label,
+      .pop-figcaption {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+      .theme-toggle-btn,
+      .cmd-trigger {
+        min-height: 40px;
+      }
+    }
   </style>
 </head>
 
@@ -1703,22 +1933,27 @@
   <header class="command-bar">
     <div class="command-bar-inner">
       <div class="brand-cluster">
-        <a href="#top" class="brand-mark">
+        <a href="home.html" class="brand-mark" title="Go to main page">
           <span class="live-dot" aria-hidden="true"></span>
           ugesh.ragavan
         </a>
         <span class="ist-clock" id="istClock">Coimbatore · IST</span>
       </div>
 
-      <div class="lens-control" role="tablist" aria-label="Filter experience lens">
-        <button type="button" role="tab" class="lens-btn active" data-lens="all" onclick="setPersonaLens('all', this)">All</button>
-        <button type="button" role="tab" class="lens-btn" data-lens="engineer" onclick="setPersonaLens('engineer', this)">Engineer</button>
-        <button type="button" role="tab" class="lens-btn" data-lens="creator" onclick="setPersonaLens('creator', this)">Creator</button>
+      <div class="lens-control" id="lensControl" data-active-lens="all" role="tablist" aria-label="Filter experience lens">
+        <span class="lens-glider" id="lensGlider" aria-hidden="true"></span>
+        <button type="button" role="tab" aria-selected="true" class="lens-btn active" data-lens="all" onclick="setPersonaLens('all', this)">All</button>
+        <button type="button" role="tab" aria-selected="false" class="lens-btn" data-lens="engineer" onclick="setPersonaLens('engineer', this)">Engineer</button>
+        <button type="button" role="tab" aria-selected="false" class="lens-btn" data-lens="creator" onclick="setPersonaLens('creator', this)">Creator</button>
       </div>
 
       <div class="bar-actions">
         <button type="button" id="zeroGBtn" class="zerog-btn" onclick="toggleZeroG()" title="Toggle antigravity 3D drift">
           Zero-G
+        </button>
+        <button type="button" id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleSiteTheme()" aria-label="Switch to light theme" aria-pressed="false" title="Toggle light or dark theme">
+          <span id="themeToggleIcon" aria-hidden="true">☀</span>
+          <span id="themeToggleLabel">Light</span>
         </button>
         <button type="button" class="cmd-trigger" onclick="openCmdPalette()">
           <span>Quick Jump</span>
@@ -1865,7 +2100,7 @@
     </section>
 
     <!-- ── FEATURED MEDIA & WEB SPACES BENTO ── -->
-    <section class="hub-band" aria-label="Podcast and Web Pages Hub">
+    <section class="hub-band" data-fx-reveal aria-label="Podcast and Web Pages Hub">
       <div class="band-head">
         <h2 class="band-title">Featured Spaces &amp; Podcast</h2>
         <a href="Portfolio/main.html" class="band-link">Classic Class Select ↗</a>
@@ -1930,7 +2165,7 @@
     </section>
 
     <!-- ── SOCIAL & ENGINEERING CHANNELS (ASYMMETRIC FLAGSHIP + CREATIVE DOCK) ── -->
-    <section class="hub-band" aria-label="Social and Engineering Channels">
+    <section class="hub-band" data-fx-reveal aria-label="Social and Engineering Channels">
       <div class="band-head">
         <h2 class="band-title">Social &amp; Engineering Channels</h2>
         <span class="band-meta">Engineering · Art · Film · Writing</span>
@@ -2085,7 +2320,7 @@
     </section>
 
     <!-- ── DOCUMENTS & DIRECT CONTACT (BALANCED TWO-PANEL STUDIO DOSSIER) ── -->
-    <section class="hub-band" aria-label="Documents and Direct Contact">
+    <section class="hub-band" data-fx-reveal aria-label="Documents and Direct Contact">
       <div class="band-head">
         <h2 class="band-title">Documents &amp; Direct Contact</h2>
         <span class="band-meta">Resume PDF · Archive · Email</span>
@@ -2226,22 +2461,61 @@
 
     // ── Reactive Mood & Persona Lens Filter ──
     let currentMood = 'default';
+    let activeLens = 'all';
     function setMood(mood) {
-      currentMood = mood;
-      document.body.setAttribute('data-mood', mood);
+      const next = mood === 'default' && activeLens !== 'all' ? activeLens : mood;
+      currentMood = next;
+      document.body.setAttribute('data-mood', next);
+    }
+
+    function positionLensGlider(activeBtn) {
+      const control = document.getElementById('lensControl');
+      const glider = document.getElementById('lensGlider');
+      if (!control || !glider) return;
+      const btn = activeBtn || control.querySelector('.lens-btn.active');
+      if (!btn) return;
+      const x = btn.offsetLeft;
+      const w = btn.offsetWidth;
+      glider.style.width = w + 'px';
+      glider.style.transform = `translate3d(${x}px, 0, 0)`;
     }
 
     function setPersonaLens(lens, btn) {
-      if (btn && btn.parentElement) {
-        btn.parentElement.querySelectorAll('.lens-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
+      activeLens = lens;
+      const control = document.getElementById('lensControl');
+      const targetBtn = btn || (control ? control.querySelector(`.lens-btn[data-lens="${lens}"]`) : null);
+      if (control) {
+        control.setAttribute('data-active-lens', lens);
+        control.querySelectorAll('.lens-btn').forEach((b) => {
+          const isAct = b === targetBtn;
+          b.classList.toggle('active', isAct);
+          b.setAttribute('aria-selected', String(isAct));
+        });
+        positionLensGlider(targetBtn);
       }
       setMood(lens === 'all' ? 'default' : lens);
       document.querySelectorAll('[data-persona]').forEach((el) => {
         const p = el.getAttribute('data-persona');
         el.classList.toggle('lens-dimmed', lens !== 'all' && p !== lens);
+        if (el.classList.contains('pop-card')) {
+          el.classList.toggle('lens-active', lens !== 'all' && p === lens);
+        }
       });
+      // Keep comet-tail ribbon cursor color synced with active All / Engineer / Creator lens
+      if (lens === 'all') {
+        document.body.removeAttribute('data-fx-lock-persona');
+        document.body.removeAttribute('data-fx-persona');
+      } else {
+        document.body.setAttribute('data-fx-lock-persona', 'true');
+        document.body.setAttribute('data-fx-persona', lens);
+      }
     }
+
+    window.addEventListener('resize', () => positionLensGlider(), { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => positionLensGlider());
+    }
+    requestAnimationFrame(() => positionLensGlider());
 
     // ── Inline Expandable Spotify Podcast Player ──
     let spotifyLoaded = false;
@@ -2513,7 +2787,30 @@
       }
       renderScene();
     }
+
+    // Unified persisted light/dark theme toggle (shared across Main, Engineer & Creator)
+    function syncThemeToggleUI() {
+      const isLight = document.documentElement.classList.contains('theme-light');
+      const btn = document.getElementById('themeToggleBtn');
+      const icon = document.getElementById('themeToggleIcon');
+      const label = document.getElementById('themeToggleLabel');
+      if (btn) {
+        btn.setAttribute('aria-pressed', String(isLight));
+        btn.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+      }
+      if (icon) icon.textContent = isLight ? '☾' : '☀';
+      if (label) label.textContent = isLight ? 'Dark' : 'Light';
+    }
+    function toggleSiteTheme() {
+      const isLight = document.documentElement.classList.toggle('theme-light');
+      try {
+        localStorage.setItem('ugesh-portfolio-theme', isLight ? 'light' : 'dark');
+      } catch (e) {}
+      syncThemeToggleUI();
+    }
+    syncThemeToggleUI();
   </script>
+  <script src="assets/portfolio-fx.js" defer></script>
 </body>
 
 </html>

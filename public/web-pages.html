@@ -546,18 +546,20 @@
       </a>
 
       <!-- 2. YASAKKA 30TH BIRTHDAY UNIVERSE -->
-      <a href="web-pages/sites/yassaka_bday/dist/index.html" class="app-icon-card theme-yassaka"
-        title="Open Yasakka's 30th Birthday Universe">
+      <button type="button" class="app-icon-card theme-yassaka"
+        style="border:none; cursor:pointer; font:inherit; text-align:center;"
+        onclick="const n = document.getElementById('buildPendingNote'); if (n) { n.textContent = 'Yasakka 30th Birthday Universe build is not deployed yet — source files are archived in the repository.'; n.hidden = false; }"
+        title="Yasakka's 30th Birthday Universe (Build pending)">
         <div class="app-icon-tile">
           <span class="icon-emoji">🎂</span>
         </div>
         <h2 class="app-name">Yasakka 30th</h2>
-        <span class="app-tag">Birthday Universe</span>
-        <span class="app-launch-hint">Open Site ↗</span>
-      </a>
+        <span class="app-tag">Build Pending</span>
+        <span class="app-launch-hint">Source Archived</span>
+      </button>
 
       <!-- 3. D'SUN STALL (HERBALIFE) -->
-      <a href="web-pages/sites/Herbalife/dist/index.html" class="app-icon-card theme-herbalife"
+      <a href="web-pages/sites/Herbalife/index.html" class="app-icon-card theme-herbalife"
         title="Open D'Sun Stall Store">
         <div class="app-icon-tile">
           <span class="icon-emoji">🌿</span>
@@ -601,6 +603,9 @@
       </a>
 
     </section>
+
+    <p id="buildPendingNote" role="status" aria-live="polite" hidden
+      style="margin-top: 20px; padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.18); background: rgba(15,23,42,0.85); color: #f8fafc; font-size: 0.9rem; text-align: center;"></p>
 
     <!-- Footer -->
     <footer>

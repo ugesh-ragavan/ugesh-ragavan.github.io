@@ -2,14 +2,42 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="description" content="Ugesh Ragavan — Windows 11 Creative Suite Desktop Portfolio. Multidisciplinary Creator, Acrylic Artist, Tamil Poet & Author, Big Data Engineer.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Ugesh Ragavan's Creative Suite desktop portfolio featuring acrylic paintings, photography, Tamil poetry, podcast, films, music, and web projects.">
   <meta name="author" content="Ugesh Ragavan">
-  <title>UGESH OS // Windows 11 Creative Suite · Ugesh Ragavan</title>
-  <link rel="shortcut icon" href="../images/fav.png" type="image/vnd.microsoft.icon">
+  <title>Ugesh OS — Creative Suite Portfolio · Ugesh Ragavan</title>
+  <link rel="canonical" href="https://ugesh-ragavan.github.io/Portfolio/Creator.html">
+  <meta property="og:site_name" content="Ugesh Ragavan">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ugesh OS — Creative Suite Portfolio · Ugesh Ragavan">
+  <meta property="og:description" content="Interactive desktop-style creative portfolio: acrylic art, photography, books, poetry, singing, podcast, films, and web experiments.">
+  <meta property="og:image" content="../images/fav_icon.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ugesh OS — Creative Suite Portfolio · Ugesh Ragavan">
+  <meta name="twitter:description" content="Interactive desktop-style creative portfolio: acrylic art, photography, books, poetry, singing, podcast, films, and web experiments.">
+  <meta name="twitter:image" content="../images/fav_icon.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/fav-32.png">
+  <link rel="icon" type="image/png" sizes="256x256" href="../images/fav.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Ugesh Ragavan",
+      "url": "https://ugesh-ragavan.github.io/Portfolio/Creator.html",
+      "jobTitle": "Multidisciplinary Creator & Artist",
+      "sameAs": [
+        "https://www.youtube.com/@Ugesh.Ragavan",
+        "https://www.instagram.com/ugesh.ragavan/",
+        "https://www.instagram.com/the.0g.ug",
+        "https://open.spotify.com/show/7iYB5dgIRD7hOorXV3nFjW"
+      ]
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/portfolio-fx.css">
 
   <style>
     /* ═══════════════════════════════════════════════════════════
@@ -52,7 +80,7 @@
 
       --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-display: 'Outfit', sans-serif;
-      --font-mono: 'Fira Code', monospace;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
       --radius-sm: 6px;
       --radius-md: 10px;
@@ -1387,6 +1415,146 @@
         left: 2.5vw !important;
         top: 5vh !important;
       }
+      /* Lighten expensive nested blur filters on tablets/phones for smoother scrolling */
+      .win11-widget-card,
+      #win11-taskbar,
+      #win11-start-menu,
+      #win11-action-center,
+      .win11-window,
+      #win11-lightbox,
+      .desktop-icon:hover,
+      .desktop-icon.selected {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .desktop-icons-container {
+        padding: 58px 10px 76px;
+        gap: 6px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .desktop-icon {
+        width: auto;
+        min-height: 78px;
+        padding: 8px 4px;
+      }
+      .taskbar-weather-pill,
+      .taskbar-right-area .tray-item:first-child {
+        display: none;
+      }
+      .taskbar-icon-btn,
+      .window-control-btn,
+      .quick-tile {
+        min-width: 44px;
+        min-height: 44px;
+      }
+      .start-pinned-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .win11-window {
+        width: 98vw !important;
+        height: calc(100vh - 76px) !important;
+        left: 1vw !important;
+        top: 8px !important;
+        border-radius: 12px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .start-rec-grid {
+        grid-template-columns: 1fr;
+      }
+      .start-pinned-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Persistent Creator OS Header Name & Back to Home Bar */
+    .creator-home-bar {
+      position: fixed;
+      top: 12px;
+      right: 16px;
+      z-index: 45;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--mica-bg-heavy);
+      border: 1px solid var(--mica-border-light);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .creator-home-brand {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .creator-home-brand:hover { color: var(--win11-blue-glow); }
+    body.theme-light .creator-home-brand:hover { color: var(--win11-blue); }
+    .creator-home-sep {
+      width: 1px;
+      height: 14px;
+      background: var(--mica-border-light);
+    }
+    .creator-home-link {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--win11-blue-glow);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    body.theme-light .creator-home-link { color: var(--win11-blue); }
+    .creator-home-link:hover { text-decoration: underline; }
+    .taskbar-home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--mica-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      margin-right: 6px;
+    }
+    .taskbar-home-link:hover { background: var(--taskbar-btn-hover); }
+    body.theme-light .taskbar-home-link { background: rgba(0, 0, 0, 0.05); }
+    @media (max-width: 860px) {
+      .creator-home-bar {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+    }
+    @media (max-width: 600px) {
+      .creator-home-bar {
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        justify-content: space-between;
+        min-height: 40px;
+      }
+      .taskbar-home-link { display: none; }
     }
 
     /* ── IN-OS YOUTUBE FILMS & SHORTS CINEMA PLAYER ── */
@@ -1719,7 +1887,24 @@
   </style>
 </head>
 
-<body class="theme-light">
+<body class="theme-dark">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ugesh-portfolio-theme');
+        if (saved === 'light' || saved === 'dark' || saved === 'cyber') {
+          document.body.className = 'theme-' + saved;
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- ── Persistent Header Name & Back to Home Bar ── -->
+  <header class="creator-home-bar" aria-label="Site navigation">
+    <a href="../home.html" class="creator-home-brand" title="Back to main page">ugesh.ragavan</a>
+    <span class="creator-home-sep" aria-hidden="true"></span>
+    <a href="../home.html" class="creator-home-link">← Back to Home</a>
+  </header>
 
   <!-- ── Main Desktop Environment ── -->
   <div id="desktop-screen" onclick="desktopClicked(event)">
@@ -2146,7 +2331,7 @@
           </div>
         </a>
 
-        <a href="../web-pages/sites/Herbalife/dist/index.html" target="_blank" style="background:rgba(255,255,255,0.06); border:1px solid var(--mica-border); border-radius:var(--radius-md); padding:16px; text-decoration:none; color:var(--text-main); display:flex; align-items:center; gap:14px; transition:transform 0.2s;">
+        <a href="../web-pages/sites/Herbalife/index.html" target="_blank" rel="noopener noreferrer" style="background:rgba(255,255,255,0.06); border:1px solid var(--mica-border); border-radius:var(--radius-md); padding:16px; text-decoration:none; color:var(--text-main); display:flex; align-items:center; gap:14px; transition:transform 0.2s;">
           <div style="font-size:2.4rem;">🌿</div>
           <div>
             <div style="font-size:1rem; font-weight:800;">D'Sun Stall</div>
@@ -2155,7 +2340,7 @@
           </div>
         </a>
 
-        <a href="../web-pages/sites/She/index.html" target="_blank" style="background:rgba(255,255,255,0.06); border:1px solid var(--mica-border); border-radius:var(--radius-md); padding:16px; text-decoration:none; color:var(--text-main); display:flex; align-items:center; gap:14px; transition:transform 0.2s;">
+        <a href="../web-pages/sites/She/index.html" target="_blank" rel="noopener noreferrer" style="background:rgba(255,255,255,0.06); border:1px solid var(--mica-border); border-radius:var(--radius-md); padding:16px; text-decoration:none; color:var(--text-main); display:flex; align-items:center; gap:14px; transition:transform 0.2s;">
           <div style="font-size:2.4rem;">🌸</div>
           <div>
             <div style="font-size:1rem; font-weight:800;">Floral Surprise</div>
@@ -2164,14 +2349,14 @@
           </div>
         </a>
 
-        <a href="../web-pages/sites/yassaka_bday/dist/index.html" target="_blank" style="background:rgba(255,255,255,0.06); border:1px solid var(--mica-border); border-radius:var(--radius-md); padding:16px; text-decoration:none; color:var(--text-main); display:flex; align-items:center; gap:14px; transition:transform 0.2s;">
+        <button type="button" onclick="showStickyToast('Yasakka 30th Birthday Universe build is not deployed yet. Source files are archived.')" style="width:100%; text-align:left; font:inherit; cursor:pointer; background:rgba(255,255,255,0.06); border:1px solid var(--mica-border); border-radius:var(--radius-md); padding:16px; color:var(--text-main); display:flex; align-items:center; gap:14px; transition:transform 0.2s;">
           <div style="font-size:2.4rem;">🎂</div>
           <div>
             <div style="font-size:1rem; font-weight:800;">Yasakka's 30th Birthday</div>
-            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Interactive birthday journey & memory universe</div>
-            <span style="font-size:0.72rem; color:var(--win11-blue); font-weight:700; margin-top:4px; display:inline-block;">Visit Site ↗</span>
+            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Interactive birthday journey &amp; memory universe</div>
+            <span style="font-size:0.72rem; color:var(--text-muted); font-weight:700; margin-top:4px; display:inline-block;">Build Pending · Source Archived</span>
           </div>
-        </a>
+        </button>
 
       </div>
     </div>
@@ -2281,7 +2466,7 @@
           <div style="display:flex; gap:10px;">
             <a href="Engineer.html" style="padding:8px 14px; background:rgba(0,120,212,0.2); border:1px solid var(--win11-blue); color:#38bdf8; border-radius:var(--radius-sm); text-decoration:none; font-size:0.8rem; font-weight:700;">💻 Switch to Engineer Mode</a>
             <a href="main.html" style="padding:8px 14px; background:rgba(255,140,0,0.2); border:1px solid #ff8c00; color:#fb923c; border-radius:var(--radius-sm); text-decoration:none; font-size:0.8rem; font-weight:700;">🕹️ Class Select Screen</a>
-            <a href="../index.html" style="padding:8px 14px; background:rgba(255,255,255,0.1); border:1px solid var(--mica-border); color:#fff; border-radius:var(--radius-sm); text-decoration:none; font-size:0.8rem; font-weight:700;">🔗 Bio Links Hub</a>
+            <a href="../home.html" style="padding:8px 14px; background:rgba(255,255,255,0.1); border:1px solid var(--mica-border); color:var(--text-main); border-radius:var(--radius-sm); text-decoration:none; font-size:0.8rem; font-weight:700;">← Back to Home</a>
           </div>
         </div>
 
@@ -2414,9 +2599,9 @@
           <div class="start-app-icon">💼</div>
           <div class="start-app-label">Engineer</div>
         </a>
-        <a href="../index.html" class="start-app-item">
+        <a href="../home.html" class="start-app-item">
           <div class="start-app-icon">🔗</div>
-          <div class="start-app-label">Bio Links</div>
+          <div class="start-app-label">Home</div>
         </a>
       </div>
     </div>
@@ -2486,10 +2671,10 @@
         <span>🖼️</span>
         <span>Wallpaper</span>
       </div>
-      <div class="quick-tile" onclick="toggleThemeQuick()">
-        <span>🌙</span>
-        <span>Theme</span>
-      </div>
+      <button type="button" class="quick-tile" id="themeQuickTile" onclick="toggleThemeQuick()" aria-label="Cycle theme mode">
+        <span id="themeTileIcon">☾</span>
+        <span id="themeTileLabel">Dark</span>
+      </button>
     </div>
 
     <div class="quick-slider-row">
@@ -2499,7 +2684,7 @@
 
     <div style="padding-top:10px; border-top:1px solid var(--mica-border); display:flex; justify-content:space-between; align-items:center;">
       <a href="Engineer.html" style="font-size:0.75rem; font-weight:700; color:var(--win11-blue); text-decoration:none;">💼 Engineer Mode ↗</a>
-      <a href="../index.html" style="font-size:0.75rem; font-weight:700; color:var(--text-muted); text-decoration:none;">Bio Links ↗</a>
+      <a href="../home.html" style="font-size:0.75rem; font-weight:700; color:var(--text-muted); text-decoration:none;">← Back to Home</a>
     </div>
   </div>
 
@@ -2507,8 +2692,9 @@
        WINDOWS 11 TASKBAR
        ═══════════════════════════════════════════════════════════ -->
   <nav id="win11-taskbar">
-    <!-- Left: Weather Widget Pill -->
-    <div class="taskbar-left-area">
+    <!-- Left: Back to Home + Weather Widget Pill -->
+    <div class="taskbar-left-area" style="display:flex; align-items:center;">
+      <a href="../home.html" class="taskbar-home-link" title="Back to main page">← Home</a>
       <div class="taskbar-weather-pill" onclick="toggleWidgetsBoard()">
         <span>⛅</span>
         <span>28°C Mostly Sunny</span>
@@ -3267,20 +3453,34 @@ THE CREATOR MANIFESTO
       }
     }
 
+    function syncThemeTileUI() {
+      const icon = document.getElementById('themeTileIcon');
+      const label = document.getElementById('themeTileLabel');
+      const isLight = document.body.classList.contains('theme-light');
+      const isCyber = document.body.classList.contains('theme-cyber');
+      if (icon) icon.textContent = isLight ? '☀' : isCyber ? '⚡' : '☾';
+      if (label) label.textContent = isLight ? 'Light' : isCyber ? 'Cyber' : 'Dark';
+    }
+
     function setTheme(themeName) {
       playTone(550, 0.08);
       document.body.className = `theme-${themeName}`;
+      try {
+        localStorage.setItem('ugesh-portfolio-theme', themeName);
+      } catch (e) {}
+      syncThemeTileUI();
     }
 
     function toggleThemeQuick() {
-      if (document.body.classList.contains('theme-light')) {
-        setTheme('dark');
-      } else if (document.body.classList.contains('theme-dark')) {
+      if (document.body.classList.contains('theme-dark')) {
+        setTheme('light');
+      } else if (document.body.classList.contains('theme-light')) {
         setTheme('cyber');
       } else {
-        setTheme('light');
+        setTheme('dark');
       }
     }
+    syncThemeTileUI();
 
     // ── IN-OS YOUTUBE FILMS & SHORTS CINEMA PLAYER ──
     const YT_CINEMA_ITEMS = [
@@ -3688,5 +3888,6 @@ THE CREATOR MANIFESTO
       }
     });
   </script>
+  <script src="../assets/portfolio-fx.js" defer></script>
 </body>
 </html>
