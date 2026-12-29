@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Sathya Atha · 56</title>
+  <meta name="description" content="A modern, interactive 56th birthday celebration & musical photo book for Sathya Atha." />
+  <meta name="theme-color" content="#fbf8f3" />
+
+  <!-- Modern Typography: Plus Jakarta Sans + Noto Sans Tamil + Instrument Serif (subtle display accent) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Subtle Light-Transition Canvas & Flame Bloom Overlay -->
+  <div id="flame-spread-overlay" class="flame-spread-overlay" aria-hidden="true">
+    <div class="flame-bloom flame-bloom-1"></div>
+    <div class="flame-bloom flame-bloom-2"></div>
+    <div class="flame-bloom flame-bloom-3"></div>
+    <canvas id="ember-canvas"></canvas>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SCREEN 1: MODERN MINIMALIST 56 CANDLE RITUAL
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <section id="screen-candle" class="screen screen-candle is-active" aria-label="56th Birthday Candle">
+    <div class="candle-ambient" id="candle-ambient" aria-hidden="true"></div>
+
+    <div class="candle-layout">
+      <header class="candle-header">
+        <span class="modern-pill pill-dark">
+          <span class="pill-dot"></span>
+          <span>56th Birthday</span>
+        </span>
+        <h1 class="candle-title">
+          Make a wish,<br />
+          <span class="accent-gradient">Sathya Atha</span>
+        </h1>
+        <p class="candle-subtitle" id="candle-hint">
+          இனிய பிறந்தநாள் · Blow the candles to begin
+        </p>
+      </header>
+
+      <!-- Sleek Modern Patisserie Cake with Sculpted '56' Candles -->
+      <div class="cake-stage" id="cake-stage">
+        <div class="flames-cluster" id="flames-row">
+          <div class="flame-item" id="flame-left">
+            <span class="flame-aura"></span>
+            <span class="flame-drop"></span>
+            <span class="flame-inner"></span>
+            <span class="candle-wick"></span>
+          </div>
+          <div class="flame-item" id="flame-right">
+            <span class="flame-aura"></span>
+            <span class="flame-drop"></span>
+            <span class="flame-inner"></span>
+            <span class="candle-wick"></span>
+          </div>
+        </div>
+
+        <div class="smoke-puffs" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </div>
+
+        <div class="modern-candles-56">
+          <div class="wax-digit">5</div>
+          <div class="wax-digit">6</div>
+        </div>
+
+        <!-- Minimal Two-Tier Buttercream Cake -->
+        <div class="patisserie-top">
+          <div class="frosting-cap"></div>
+          <div class="cream-drip-row">
+            <i style="height:10px"></i>
+            <i style="height:18px"></i>
+            <i style="height:8px"></i>
+            <i style="height:21px"></i>
+            <i style="height:12px"></i>
+            <i style="height:15px"></i>
+          </div>
+        </div>
+
+        <div class="patisserie-divider"></div>
+
+        <div class="patisserie-bottom">
+          <div class="cake-monogram">
+            <span class="mono-text">Sathya Atha</span>
+          </div>
+        </div>
+
+        <div class="patisserie-stand"></div>
+        <div class="stand-shadow"></div>
+      </div>
+
+      <!-- Clean Interactive Blow Controls -->
+      <div class="candle-actions">
+        <button type="button" id="btn-start-blow" class="btn-primary-glow">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/>
+            <path d="M9.6 4.6A2 2 0 1 1 11 8H2"/>
+            <path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>
+          </svg>
+          <span>Blow the Candles</span>
+        </button>
+
+        <div id="blow-active-panel" class="blow-active-panel" hidden>
+          <div class="breath-bar">
+            <div class="breath-bar-fill" id="breath-meter-fill"></div>
+          </div>
+          <p class="breath-label" id="breath-status">Blow gently toward your mic</p>
+          <button type="button" id="btn-finish-blow" class="btn-ghost-light">
+            Or tap to blow out now →
+          </button>
+        </div>
+
+        <p class="candle-footnote">Works with microphone or tap</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SCREEN 2: FLYING FLOWERS + SCROLL-TO-PART BUNCH REVEAL
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <section id="screen-garden" class="screen screen-garden" aria-label="Birthday Flower Garden">
+    <div id="garden-scroll-runway" class="garden-scroll-runway">
+      <div class="garden-sticky-stage">
+        <!-- Soft Ambient Gradient Mesh -->
+        <div class="garden-mesh" aria-hidden="true">
+          <span class="mesh-blob blob-a"></span>
+          <span class="mesh-blob blob-b"></span>
+          <span class="mesh-blob blob-c"></span>
+        </div>
+
+        <!-- Continuously Flying Flowers Moving Around in the Air -->
+        <div id="flying-flowers-layer" class="flying-flowers-layer" aria-hidden="true"></div>
+
+        <!-- Centerpiece Reveal Card (hidden beneath flower bunch at scroll 0, revealed on scroll) -->
+        <div class="garden-content" id="garden-content">
+          <div class="garden-card" id="garden-card">
+            <div class="portrait-wrap">
+              <img
+                src="assets/sathya-center.jpg"
+                alt="Sathya Atha smiling brightly"
+                class="portrait-photo"
+              />
+              <span class="age-chip">56</span>
+            </div>
+
+            <div class="garden-copy" id="garden-copy">
+              <p class="garden-tamil">இனிய பிறந்தநாள், சத்யா அத்தா</p>
+              <h2 class="garden-headline">Celebrating 56 Years of Warmth</h2>
+            </div>
+
+            <button type="button" id="btn-surprise" class="btn-surprise">
+              <span>Surprise</span>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Central Bunch of Random Flowers (spreads apart outward as you scroll!) -->
+        <div id="bunch-flowers-layer" class="bunch-flowers-layer" aria-hidden="true"></div>
+
+        <!-- Minimal Scroll Progress Pill & Cue -->
+        <button type="button" id="scroll-cue" class="scroll-cue" aria-label="Scroll to reveal Sathya Atha">
+          <span class="scroll-cue-text">Scroll to spread the flowers</span>
+          <svg class="scroll-cue-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"/>
+            <path d="m6 13 6 6 6-6"/>
+          </svg>
+        </button>
+
+        <!-- Subtle vertical progress track -->
+        <div class="garden-progress-rail" aria-hidden="true">
+          <div class="garden-progress-bar" id="garden-progress-bar"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SCREEN 3: MODERN 3D KEEPSAKE BOOK + FLOATING GLASS AUDIO SLIDER
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <section id="screen-book" class="screen screen-book" aria-label="Synced Birthday Storybook">
+    <!-- Clean Top Floating Toolbar -->
+    <header class="book-topbar">
+      <button id="btn-back-garden" class="glass-pill" type="button" title="Back to Garden">
+        <svg class="pill-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        <span>Back</span>
+      </button>
+
+      <div class="topbar-title-chip">
+        <span class="eq-bars" id="top-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Sathya Atha · 56</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="sync-btn" class="glass-pill is-on" type="button" title="Toggle Auto-Sync">
+          <span class="status-dot"></span>
+          <span id="sync-text">Auto-Sync</span>
+        </button>
+        <button id="sound-btn" class="glass-pill" type="button" title="Toggle Page Flip Sound">
+          <span id="sound-text">SFX On</span>
+        </button>
+        <button id="zoom-btn" class="glass-pill" type="button" title="Toggle Zoom">
+          <span id="zoom-text">Zoom</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Spacious Airy Linen Book Stage -->
+    <main class="book-viewport" id="book-viewport">
+      <div class="book-scaler is-cover" id="book-scaler">
+        <div class="flip-book" id="book">
+          <!-- Injected cleanly from BOOK_SLIDES in script.js -->
+        </div>
+      </div>
+    </main>
+
+    <!-- Floating Frosted Glass Audio Dock (Outside the Book at Bottom) -->
+    <footer class="audio-dock-shell" aria-label="Birthday Song Player">
+      <audio id="birthday-audio" preload="metadata" src="assets/birthday-song.mp3"></audio>
+
+      <div class="audio-dock">
+        <div class="dock-info">
+          <button type="button" id="btn-play-pause" class="dock-play" aria-label="Play or Pause Song">
+            <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+              <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+            </svg>
+          </button>
+          <div class="dock-meta">
+            <div class="dock-song-title">இனிய பிறந்தநாள் சத்யா அத்தா</div>
+            <div class="dock-song-sub" id="dock-now-section">Ready to play</div>
+          </div>
+        </div>
+
+        <div class="dock-scrubber">
+          <span class="dock-time" id="time-current">0:00</span>
+          <div class="slider-wrap">
+            <div class="slider-markers" id="slider-markers" aria-hidden="true"></div>
+            <input
+              type="range"
+              id="track-slider"
+              class="track-slider"
+              min="0"
+              max="184"
+              step="0.1"
+              value="0"
+              aria-label="Song progress slider"
+            />
+          </div>
+          <span class="dock-time" id="time-total">3:04</span>
+        </div>
+
+        <div class="dock-paging">
+          <button type="button" id="btn-prev-page" class="dock-step" aria-label="Previous spread">‹</button>
+          <span class="dock-count" id="spread-counter">Cover</span>
+          <button type="button" id="btn-next-page" class="dock-step" aria-label="Next spread">›</button>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <script src="page-flip.browser.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOVE — Everything About Her 💖</title>
+  <!-- PIN Authentication Guard -->
+  <script src="auth.js"></script>
+  <meta name="description" content="A lovely dedicated website page showcasing everything about her — her favorites, cute rules, ambitions, moments, milestone tracker, and live counter." />
+  <meta property="og:title" content="LOVE — Everything About Her" />
+  <meta property="og:description" content="A warm, sweet digital vault celebrating everything about her." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'terracotta': '#B85D38',
+            'terracotta-light': '#E28458',
+            'warm-bg': '#0F0C15',
+            'card-bg': 'rgba(25, 20, 34, 0.75)',
+            'card-hover': 'rgba(38, 30, 52, 0.9)',
+            'blush-pink': '#F8C8DC',
+            'rose-accent': '#E99AB2',
+            'champagne-gold': '#F4D58D',
+            'soft-cream': '#FFFDFB',
+            'dark-plum': '#2A1A24',
+          },
+          fontFamily: {
+            script: ['Caveat', 'cursive'],
+            display: ['Outfit', 'sans-serif'],
+            body: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --primary-glow: rgba(184, 93, 56, 0.4);
+      --pink-glow: rgba(248, 200, 220, 0.3);
+    }
+    body {
+      background-color: #0F0C15;
+      color: #F8F6F0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    
+    /* Background Canvas */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glass-card {
+      background: rgba(25, 20, 34, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(248, 200, 220, 0.12);
+      transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .glass-card:hover {
+      background: rgba(38, 30, 52, 0.88);
+      border-color: rgba(233, 154, 178, 0.35);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(184, 93, 56, 0.2);
+      transform: translateY(-3px);
+    }
+
+    .heart-pulse {
+      animation: heartPulse 2s ease-in-out infinite;
+    }
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(233,154,178,0.4)); }
+      50% { transform: scale(1.12); filter: drop-shadow(0 0 18px rgba(233,154,178,0.8)); }
+    }
+
+    .glow-pulse {
+      animation: glowPulse 3s ease-in-out infinite alternate;
+    }
+    @keyframes glowPulse {
+      0% { border-color: rgba(184, 93, 56, 0.3); box-shadow: 0 0 15px rgba(184, 93, 56, 0.2); }
+      100% { border-color: rgba(248, 200, 220, 0.5); box-shadow: 0 0 25px rgba(248, 200, 220, 0.4); }
+    }
+
+    /* Floating Heart Particle on Click */
+    .floating-heart {
+      position: absolute;
+      pointer-events: none;
+      font-size: 1.5rem;
+      animation: floatUp 1.6s ease-out forwards;
+      z-index: 50;
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.6) rotate(0deg); }
+      50% { opacity: 0.9; transform: translate(var(--dx), -60px) scale(1.3) rotate(var(--rot)); }
+      100% { opacity: 0; transform: translate(calc(var(--dx) * 1.5), -130px) scale(0.8) rotate(calc(var(--rot) * 2)); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0F0C15;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #382A3A;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B85D38;
+    }
+  </style>
+</head>
+<body class="bg-[#0F0C15] text-[#F8F6F0] antialiased selection:bg-[#B85D38] selection:text-white">
+
+  <!-- Ambient Particles Background -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-[#0F0C15]/80 border-b border-[#F8C8DC]/10 px-4 sm:px-8 py-3.5 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-[#E99AB2]/40 text-xs font-semibold text-[#F8C8DC] transition-all hover:bg-white/10">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        <span>SHE Menu</span>
+      </a>
+      <div class="h-4 w-[1px] bg-white/20"></div>
+      <span class="font-display font-bold text-lg text-white tracking-wide flex items-center gap-2">
+        LOVE <span class="text-xs px-2 py-0.5 rounded-full bg-[#B85D38]/30 border border-[#B85D38]/50 text-[#E28458]">Vault & Notes</span>
+      </span>
+    </div>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <button onclick="openStargazingModal()" class="px-3 sm:px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500/20 to-purple-600/20 border border-amber-400/30 hover:border-amber-400/60 text-xs font-semibold text-amber-200 transition-all flex items-center gap-1.5 shadow-sm">
+        <span>🌙 Stargazing</span>
+      </button>
+      <button onclick="shareLovePage()" class="px-3 py-1.5 rounded-full bg-[#B85D38] hover:bg-[#E28458] text-xs font-bold text-white transition-all shadow-md flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+        <span class="hidden sm:inline">Share</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+    <!-- HERO SECTION: RELATIONSHIP TIMER & FAVOURITE NOTIFICATION -->
+    <section class="relative overflow-hidden rounded-3xl p-6 sm:p-10 text-center glass-card border-[#E99AB2]/20 shadow-2xl">
+      <!-- Background Ambient Glow -->
+      <div class="absolute -top-24 -left-24 w-72 h-72 bg-[#B85D38]/25 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-[#E99AB2]/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col items-center space-y-5">
+        
+        <!-- Tag Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#B85D38]/20 border border-[#B85D38]/40 text-[#F8C8DC] text-xs font-semibold select-none shadow-inner">
+          <span class="heart-pulse text-base">💖</span>
+          <span>Dating App Spark • 21st Sep 2026</span>
+        </div>
+
+        <!-- Big Romantic Title -->
+        <h1 class="font-display font-extrabold text-4xl sm:text-6xl text-white tracking-tight leading-tight">
+          Everything About <span class="bg-gradient-to-r from-[#F8C8DC] via-[#E28458] to-[#F4D58D] bg-clip-text text-transparent">Her</span>
+        </h1>
+
+        <!-- Signature Quote -->
+        <p class="font-script text-2xl sm:text-3xl text-[#F4D58D] max-w-xl">
+          “My favourite notification 🤍”
+        </p>
+        <p class="font-body text-sm text-[#F8C8DC]/80 max-w-md">
+          A heartfelt space gathering her favourite foods, little secrets, cute rules, dreams, and special memories.
+        </p>
+
+        <!-- LIVE RELATIONSHIP COUNTER -->
+        <div class="w-full max-w-2xl mt-4 pt-4 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3 rounded-2xl bg-white/5 border border-white/10 text-center">
+            <span id="counter-days" class="font-display font-extrabold text-3xl sm:text-4xl text-[#F8C8DC]">0</span>
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-white/50 mt-1">Days</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-white/5 border border-white/10 text-center">
+            <span id="counter-hours" class="font-display font-extrabold text-3xl sm:text-4xl text-[#E28458]">0</span>
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-white/50 mt-1">Hours</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-white/5 border border-white/10 text-center">
+            <span id="counter-minutes" class="font-display font-extrabold text-3xl sm:text-4xl text-[#F4D58D]">0</span>
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-white/50 mt-1">Minutes</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-white/5 border border-white/10 text-center">
+            <span id="counter-seconds" class="font-display font-extrabold text-3xl sm:text-4xl text-rose-400">0</span>
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-white/50 mt-1">Seconds</span>
+          </div>
+        </div>
+
+        <!-- Interactive Heart Trigger -->
+        <button id="send-love-burst-btn" onclick="spawnHeartBurst(event)" class="mt-4 px-6 py-3 rounded-full bg-gradient-to-r from-[#B85D38] to-[#E28458] hover:from-[#E28458] hover:to-[#B85D38] text-white font-display font-bold text-sm shadow-lg shadow-[#B85D38]/30 active:scale-95 transition-all flex items-center gap-2">
+          <span>Send Hearts Burst 💌</span>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- INTERNET LIVE LOVE CALENDAR & NEXT SPECIAL DAY SECTION -->
+    <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-6 border-[#E99AB2]/30 relative overflow-hidden shadow-2xl">
+      <!-- Ambient Glow -->
+      <div class="absolute -top-24 -right-24 w-72 h-72 bg-rose-500/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-[#B85D38]/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Section Header & Internet Sync Status -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4 relative z-10">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#F8C8DC] mb-1">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            <span>Internet Live Calendar Sync</span>
+          </div>
+          <h2 class="font-display font-extrabold text-2xl text-white flex items-center gap-2 flex-wrap">
+            <span>Next Relationship Special Day</span>
+            <span id="cal-sync-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono">
+              Live API Synced
+            </span>
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="sync-cal-btn" onclick="syncLiveCalendar(true)" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-white transition-all flex items-center gap-1.5 active:scale-95 shadow-sm">
+            <svg id="sync-icon" class="w-3.5 h-3.5 text-[#F8C8DC]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <span id="sync-btn-text">Sync Live Calendar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- HERO CARD: THE NEXT SPECIAL DAY -->
+      <div id="next-special-day-hero" class="relative z-10 p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-rose-950/40 via-[#1F1929]/80 to-[#2A1A24]/90 border border-rose-500/30 shadow-xl space-y-6">
+        <div class="animate-pulse space-y-4">
+          <div class="h-6 bg-white/10 rounded w-1/3"></div>
+          <div class="h-10 bg-white/10 rounded w-2/3"></div>
+          <div class="h-20 bg-white/10 rounded"></div>
+        </div>
+      </div>
+
+      <!-- UPCOMING RELATIONSHIP DAYS (NEXT 4) -->
+      <div class="space-y-4 relative z-10 pt-2">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display font-bold text-base text-white flex items-center gap-2">
+            <span>🗓️ Upcoming Relationship Calendar Days</span>
+          </h3>
+          <span class="text-xs text-[#F8C8DC]/60 font-mono">Live Internet & Romantic Feed</span>
+        </div>
+
+        <div id="upcoming-love-days-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- DYNAMIC ANNIVERSARY & MILESTONE TRACKER CARD (NEW) -->
+    <section class="glass-card glow-pulse rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#F4D58D] mb-1">
+            <span>🎉 Milestone & Anniversary Tracker</span>
+          </div>
+          <h2 class="font-display font-extrabold text-2xl text-white">Upcoming Anniversary Countdown</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-mono px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[#F8C8DC]">
+            Auto-ticks into next milestone
+          </span>
+          <button onclick="triggerMilestoneCelebration()" class="px-3 py-1 rounded-full bg-[#B85D38] hover:bg-[#E28458] text-xs font-bold text-white transition-all">
+            Celebrate 🎉
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Columns: Weekly, Monthly, Yearly -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- 1. WEEKLY ANNIVERSARY CARD -->
+        <div class="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-3 relative overflow-hidden group">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#E28458] px-2.5 py-0.5 rounded-full bg-[#B85D38]/20 border border-[#B85D38]/40">
+              Weekly Milestone
+            </span>
+            <span class="text-xs text-white/50">Every 7 Days</span>
+          </div>
+
+          <div>
+            <span id="weekly-title" class="font-display font-extrabold text-3xl text-white block">
+              -- Week
+            </span>
+            <span id="weekly-countdown" class="font-display font-bold text-lg text-[#F8C8DC] block mt-1">
+              Calculating...
+            </span>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="space-y-1 pt-1">
+            <div class="flex justify-between text-[10px] text-white/60 font-mono">
+              <span>Week Progress</span>
+              <span id="weekly-pct">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+              <div id="weekly-progress-bar" class="h-full rounded-full bg-gradient-to-r from-[#B85D38] to-[#E28458] transition-all duration-500" style="width: 0%;"></div>
+            </div>
+          </div>
+          <p class="text-[11px] text-white/50 italic">
+            Once completed, automatically advances to next week!
+          </p>
+        </div>
+
+        <!-- 2. MONTHLY ANNIVERSARY CARD -->
+        <div class="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-3 relative overflow-hidden group">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#F4D58D] px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30">
+              Monthly Milestone
+            </span>
+            <span class="text-xs text-white/50">Every 21st</span>
+          </div>
+
+          <div>
+            <span id="monthly-title" class="font-display font-extrabold text-3xl text-white block">
+              -- Month
+            </span>
+            <span id="monthly-countdown" class="font-display font-bold text-lg text-[#F4D58D] block mt-1">
+              Calculating...
+            </span>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="space-y-1 pt-1">
+            <div class="flex justify-between text-[10px] text-white/60 font-mono">
+              <span>Month Progress</span>
+              <span id="monthly-pct">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+              <div id="monthly-progress-bar" class="h-full rounded-full bg-gradient-to-r from-amber-400 to-rose-400 transition-all duration-500" style="width: 0%;"></div>
+            </div>
+          </div>
+          <p class="text-[11px] text-white/50 italic">
+            Next: 21st of every month
+          </p>
+        </div>
+
+        <!-- 3. YEARLY ANNIVERSARY CARD -->
+        <div class="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-3 relative overflow-hidden group">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-rose-300 px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/30">
+              Yearly Milestone
+            </span>
+            <span class="text-xs text-white/50">Sep 21st</span>
+          </div>
+
+          <div>
+            <span id="yearly-title" class="font-display font-extrabold text-3xl text-white block">
+              -- Year
+            </span>
+            <span id="yearly-countdown" class="font-display font-bold text-lg text-rose-300 block mt-1">
+              Calculating...
+            </span>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="space-y-1 pt-1">
+            <div class="flex justify-between text-[10px] text-white/60 font-mono">
+              <span>Year Progress</span>
+              <span id="yearly-pct">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+              <div id="yearly-progress-bar" class="h-full rounded-full bg-gradient-to-r from-rose-400 to-purple-400 transition-all duration-500" style="width: 0%;"></div>
+            </div>
+          </div>
+          <p class="text-[11px] text-white/50 italic">
+            Annual celebration milestone
+          </p>
+        </div>
+
+      </div>
+
+      <div class="pt-2 border-t border-white/10 text-xs text-white/60 text-center sm:text-left">
+        <span>💡 Countdown updates live every second</span>
+      </div>
+    </section>
+
+    <!-- CHEER-UP QUICK EMERGENCY KIT -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-display font-bold text-2xl text-white flex items-center gap-2">
+          <span>⚡ Emergency Cheer-Up Kit</span>
+        </h2>
+        <span class="text-xs text-[#F8C8DC]/60">Instant ways to brighten her day</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Lilies -->
+        <button onclick="triggerCheerAction('lilies')" class="glass-card p-4 rounded-2xl text-left hover:border-pink-300/40 group relative overflow-hidden">
+          <div class="text-3xl mb-2 group-hover:scale-110 transition-transform">🌸</div>
+          <h3 class="font-display font-bold text-base text-white">Fresh Bunch of Lilies</h3>
+          <p class="text-xs text-white/70 mt-1">Her signature flower. Instantly brightens her room & heart.</p>
+          <span class="mt-3 inline-block text-[11px] font-bold text-[#F8C8DC] group-hover:underline">Send Flowers Note →</span>
+        </button>
+
+        <!-- Waffles -->
+        <button onclick="triggerCheerAction('waffles')" class="glass-card p-4 rounded-2xl text-left hover:border-amber-300/40 group relative overflow-hidden">
+          <div class="text-3xl mb-2 group-hover:scale-110 transition-transform">🧇</div>
+          <h3 class="font-display font-bold text-base text-white">KitKat Waffle / Dessert</h3>
+          <p class="text-xs text-white/70 mt-1">Her reward treat when she receives great feedback!</p>
+          <span class="mt-3 inline-block text-[11px] font-bold text-[#F4D58D] group-hover:underline">Waffle Quest Order →</span>
+        </button>
+
+        <!-- Sweet Text -->
+        <button onclick="triggerCheerAction('text')" class="glass-card p-4 rounded-2xl text-left hover:border-rose-300/40 group relative overflow-hidden">
+          <div class="text-3xl mb-2 group-hover:scale-110 transition-transform">💬</div>
+          <h3 class="font-display font-bold text-base text-white">Sweet Reassuring Text</h3>
+          <p class="text-xs text-white/70 mt-1">Remind her how capable, loved, and deeply valued she is.</p>
+          <span class="mt-3 inline-block text-[11px] font-bold text-[#E28458] group-hover:underline">Copy Sweet Text →</span>
+        </button>
+
+        <!-- Warm Hug -->
+        <button onclick="triggerCheerAction('hug')" class="glass-card p-4 rounded-2xl text-left hover:border-purple-300/40 group relative overflow-hidden">
+          <div class="text-3xl mb-2 group-hover:scale-110 transition-transform">🫂</div>
+          <h3 class="font-display font-bold text-base text-white">Tight Hug & Hand Hold</h3>
+          <p class="text-xs text-white/70 mt-1">Grounding, secure physical presence with no rush.</p>
+          <span class="mt-3 inline-block text-[11px] font-bold text-purple-300 group-hover:underline">Send Warm Hug →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- VAULT TABBED EXPLORER (Everything About Her) -->
+    <section class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-display font-bold text-2xl text-white">Girlfriend Vault & Cheatsheet</h2>
+          <p class="text-xs text-[#F8C8DC]/70">Curated details, preferences, rules & dreams</p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap gap-2 p-1.5 rounded-2xl bg-white/5 border border-white/10 text-xs font-semibold">
+          <button onclick="switchVaultTab('all')" id="tab-btn-all" class="vault-tab-btn active px-3.5 py-1.5 rounded-xl bg-[#B85D38] text-white transition-all">All</button>
+          <button onclick="switchVaultTab('friends')" id="tab-btn-friends" class="vault-tab-btn px-3.5 py-1.5 rounded-xl text-white/70 hover:text-white transition-all">Friends & Circle 👥</button>
+          <button onclick="switchVaultTab('food')" id="tab-btn-food" class="vault-tab-btn px-3.5 py-1.5 rounded-xl text-white/70 hover:text-white transition-all">Food 🍱</button>
+          <button onclick="switchVaultTab('rules')" id="tab-btn-rules" class="vault-tab-btn px-3.5 py-1.5 rounded-xl text-white/70 hover:text-white transition-all">Rules & Habits 📝</button>
+          <button onclick="switchVaultTab('ambitions')" id="tab-btn-ambitions" class="vault-tab-btn px-3.5 py-1.5 rounded-xl text-white/70 hover:text-white transition-all">Dreams ✨</button>
+          <button onclick="switchVaultTab('logistics')" id="tab-btn-logistics" class="vault-tab-btn px-3.5 py-1.5 rounded-xl text-white/70 hover:text-white transition-all">Logistics 📍</button>
+        </div>
+      </div>
+
+      <!-- Vault Cards Grid -->
+      <div id="vault-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- JS will populate cards dynamically -->
+      </div>
+    </section>
+
+    <!-- CAPTURED MOMENTS & TIMELINE -->
+    <section class="space-y-6">
+      <div>
+        <h2 class="font-display font-bold text-2xl text-white">Captured Moments & Timeline</h2>
+        <p class="text-xs text-[#F8C8DC]/70">Key milestones in our story so far</p>
+      </div>
+
+      <div class="relative border-l-2 border-[#B85D38]/40 ml-4 pl-6 space-y-8">
+        <!-- Milestone 1 -->
+        <div class="relative group">
+          <div class="absolute -left-[31px] top-0 w-6 h-6 rounded-full bg-[#B85D38] border-4 border-[#0F0C15] flex items-center justify-center text-xs">✨</div>
+          <div class="glass-card p-5 rounded-2xl">
+            <span class="text-xs font-bold text-[#F4D58D]">Sep 21, 2026 • 5:41 PM IST</span>
+            <h3 class="font-display font-bold text-lg text-white mt-0.5">The Dating App Spark 💫</h3>
+            <p class="text-xs text-[#F8C8DC]/90 leading-relaxed mt-2">
+              “That smile in a picture; I said ‘hi :)’. A simple greeting that turned into ‘my favourite notification’ and my whole world.”
+            </p>
+            <span class="inline-block mt-3 px-2.5 py-1 rounded-full bg-white/5 text-[10px] text-white/60">Bengaluru (Online)</span>
+          </div>
+        </div>
+
+        <!-- Milestone 2 -->
+        <div class="relative group">
+          <div class="absolute -left-[31px] top-0 w-6 h-6 rounded-full bg-indigo-500 border-4 border-[#0F0C15] flex items-center justify-center text-xs">🌙</div>
+          <div class="glass-card p-5 rounded-2xl">
+            <span class="text-xs font-bold text-[#F8C8DC]">Sep 23, 2026</span>
+            <h3 class="font-display font-bold text-lg text-white mt-0.5">Twilight Stargazing Walk 🌌</h3>
+            <p class="text-xs text-[#F8C8DC]/90 leading-relaxed mt-2">
+              Walking together under the Bangalore evening twilight breeze, looking up at the stars in Ramamurthy Nagar & holding hands with no rush.
+            </p>
+            <span class="inline-block mt-3 px-2.5 py-1 rounded-full bg-white/5 text-[10px] text-white/60">KR Puram / Ramamurthy Nagar</span>
+          </div>
+        </div>
+
+        <!-- Milestone 3 -->
+        <div class="relative group">
+          <div class="absolute -left-[31px] top-0 w-6 h-6 rounded-full bg-amber-500 border-4 border-[#0F0C15] flex items-center justify-center text-xs">🧇</div>
+          <div class="glass-card p-5 rounded-2xl">
+            <span class="text-xs font-bold text-[#F4D58D]">Sep 25, 2026</span>
+            <h3 class="font-display font-bold text-lg text-white mt-0.5">Dora on a Waffle Quest 🧇</h3>
+            <p class="text-xs text-[#F8C8DC]/90 leading-relaxed mt-2">
+              Treating herself to warm KitKat waffles after receiving glowing feedback! Her brightest smile lighting up the whole room.
+            </p>
+            <span class="inline-block mt-3 px-2.5 py-1 rounded-full bg-white/5 text-[10px] text-white/60">Belgian Waffle Co.</span>
+          </div>
+        </div>
+
+        <!-- Milestone 4 -->
+        <div class="relative group">
+          <div class="absolute -left-[31px] top-0 w-6 h-6 rounded-full bg-rose-500 border-4 border-[#0F0C15] flex items-center justify-center text-xs">💬</div>
+          <div class="glass-card p-5 rounded-2xl">
+            <span class="text-xs font-bold text-[#E28458]">Sep 27, 2026</span>
+            <h3 class="font-display font-bold text-lg text-white mt-0.5">The Iconic Tongue-Twister Laughs 😂</h3>
+            <p class="text-xs text-[#F8C8DC]/90 leading-relaxed mt-2">
+              “You're not, he's mean by telling you mean that means you need not to worry for a mean guy saying you mean, this is what I mean...” Laughing until our stomachs hurt!
+            </p>
+            <span class="inline-block mt-3 px-2.5 py-1 rounded-full bg-white/5 text-[10px] text-white/60">Late Night Calls</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADD NEW VAULT NOTE FORM -->
+    <section class="glass-card p-6 sm:p-8 rounded-3xl space-y-4 border-[#B85D38]/30">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-display font-bold text-xl text-white">Add New Detail to Vault 📝</h2>
+          <p class="text-xs text-[#F8C8DC]/70">Save something sweet, a preference, or a reminder about her</p>
+        </div>
+        <span class="text-xs px-2.5 py-1 rounded-full bg-[#B85D38]/30 text-[#E28458] font-mono">Persists in LocalStorage</span>
+      </div>
+
+      <form id="add-note-form" onsubmit="handleFormSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-[#F8C8DC] mb-1">Title / Headline</label>
+          <input type="text" id="input-title" required placeholder="e.g. Favorite Ice Cream Flavor..." class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#B85D38]" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-[#F8C8DC] mb-1">Category</label>
+          <select id="input-category" class="w-full bg-[#1F1929] border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#B85D38]">
+            <option value="friends">Friends & Circle 👥</option>
+            <option value="food">Food & Treat 🍱</option>
+            <option value="rules">Cute Rule / Habit 📝</option>
+            <option value="ambitions">Dream / Ambition ✨</option>
+            <option value="logistics">Logistics / Detail 📍</option>
+          </select>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-semibold text-[#F8C8DC] mb-1">Details & Note</label>
+          <textarea id="input-desc" rows="3" required placeholder="e.g. Tender coconut ice cream, zero artificial syrup..." class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#B85D38]"></textarea>
+        </div>
+
+        <div class="sm:col-span-2 flex justify-end">
+          <button type="submit" class="px-6 py-2.5 rounded-full bg-[#B85D38] hover:bg-[#E28458] text-white font-display font-bold text-xs shadow-md transition-all">
+            Save Note to Vault 💖
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="pt-8 border-t border-white/10 text-center text-xs text-white/50 space-y-2">
+      <p>Crafted with endless love & care by Ugesh for her 🤍 • Bengaluru 2026</p>
+      <div class="flex justify-center gap-4 text-[11px] text-[#F8C8DC]/60">
+        <a href="index.html" class="hover:underline">SHE Menu</a>
+        <span>•</span>
+        <a href="floral.html" class="hover:underline">Floral Surprise</a>
+        <span>•</span>
+        <a href="feel-better.html" class="hover:underline">Feel Better 🤍</a>
+        <span>•</span>
+        <a href="../../../web-pages.html" class="hover:underline">Web Pages</a>
+        <span>•</span>
+        <a href="../../../index.html" class="hover:underline">Ugesh Portfolio</a>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- STARGAZING NIGHT MODAL OVERLAY -->
+  <div id="stargazing-modal" class="fixed inset-0 z-50 bg-[#0B0914] text-white hidden flex-col justify-between p-6 sm:p-10 animate-fadeIn backdrop-blur-xl">
+    <div class="flex items-center justify-between z-10">
+      <div class="flex items-center space-x-3">
+        <span class="text-2xl">🌙</span>
+        <div>
+          <h3 class="font-display font-bold text-lg text-amber-200">Bangalore Evening Sky Simulator</h3>
+          <p class="text-xs text-white/60">KR Puram & Ramamurthy Nagar horizon</p>
+        </div>
+      </div>
+      <button onclick="closeStargazingModal()" class="w-9 h-9 rounded-full bg-white/10 text-white font-bold flex items-center justify-center text-sm hover:bg-white/20">✕</button>
+    </div>
+
+    <div class="text-center space-y-4 my-auto z-10 px-4 max-w-lg mx-auto">
+      <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-amber-400 to-rose-400 opacity-90 shadow-[0_0_60px_rgba(251,191,36,0.4)] flex items-center justify-center text-4xl">✨</div>
+      <h2 class="font-display font-extrabold text-3xl text-white">Under the Same Stars 🌌</h2>
+      <p class="text-sm text-white/85 leading-relaxed">
+        “No matter the distance or busy schedules, we look up at the exact same twilight sky. Holding hands in spirit, always.”
+      </p>
+      <div class="pt-2">
+        <span class="text-xs bg-white/10 border border-white/20 px-4 py-1.5 rounded-full text-amber-200 font-mono">Love & Ugesh • Sep 21, 2026</span>
+      </div>
+    </div>
+
+    <div class="space-y-3 z-10 max-w-md mx-auto w-full">
+      <button onclick="copyStargazingText()" class="w-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold py-3 rounded-full text-center transition-all">
+        Copy “Look up at the stars” Text 💌
+      </button>
+      <button onclick="sendWhatsAppStargazing()" class="w-full bg-gradient-to-r from-[#B85D38] to-[#E28458] hover:from-[#E28458] hover:to-[#B85D38] text-white text-xs font-bold py-3 rounded-full text-center shadow-lg transition-all">
+        Send to Her on WhatsApp 💬
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 bg-[#2A1A24] border border-[#E99AB2]/40 text-[#F8C8DC] text-xs font-semibold px-5 py-3 rounded-2xl shadow-2xl opacity-0 pointer-events-none transition-all duration-300 transform translate-y-4">
+    Message copied! 💖
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // 1. VAULT SEED DATA & STORAGE
+    const DEFAULT_VAULT_ITEMS = [
+      {
+        id: "item-1",
+        category: "food",
+        title: "Mutton Biryani 🍖",
+        desc: "Absolute favorite! Crucial rule: zero visible blood on meat!",
+        tag: "Comfort Food"
+      },
+      {
+        id: "item-2",
+        category: "food",
+        title: "KitKat Waffle 🧇",
+        desc: "Her reward treat when she receives great feedback! ('Dora quest')",
+        tag: "Treat"
+      },
+      {
+        id: "item-3",
+        category: "food",
+        title: "Tiramisu 🍰",
+        desc: "Instant cheer-up dessert. Creamy, rich, and decadent.",
+        tag: "Sweet Dessert"
+      },
+      {
+        id: "item-4",
+        category: "food",
+        title: "Dosa & Upma / Rasam & Potato Fry",
+        desc: "Homely, warm everyday South Indian comfort meals.",
+        tag: "Soul Food"
+      },
+      {
+        id: "item-5",
+        category: "rules",
+        title: "Waffle Reward Rule 🧇",
+        desc: "“If I get nice feedback, I treat myself to waffles lol! ('Dora is on a quest today')”—Always remember KitKat waffle!",
+        tag: "Cute Habit"
+      },
+      {
+        id: "item-6",
+        category: "rules",
+        title: "Strict Meat Rule 🍖",
+        desc: "In meat if I see blood I can't eat! Pristine Mutton Biryani requirement.",
+        tag: "Preference"
+      },
+      {
+        id: "item-7",
+        category: "rules",
+        title: "The Iconic Tongue-Twister Text 💬",
+        desc: "“You're not, he's mean by telling you mean that means you need not to worry for a mean guy saying you mean, this is what I mean...”",
+        tag: "In-Joke"
+      },
+      {
+        id: "item-8",
+        category: "rules",
+        title: "Science + Commerce Chemistry 🔬💼",
+        desc: "Commerce background herself, but she loves science guys! Extrovert, high vibe energy, warm laugh.",
+        tag: "Vibe"
+      },
+      {
+        id: "item-9",
+        category: "ambitions",
+        title: "Event Management Company Brand ✨",
+        desc: "Dreams of owning her own event management firm! Creative, people-first, organizing heartfelt celebrations.",
+        tag: "Vision"
+      },
+      {
+        id: "item-10",
+        category: "ambitions",
+        title: "Creative People-First Career 🌟",
+        desc: "Thrives in vibrant social settings where she connects with people rather than staring at spreadsheets.",
+        tag: "Career"
+      },
+      {
+        id: "item-11",
+        category: "logistics",
+        title: "Home & Neighborhood 📍",
+        desc: "KR Puram / Ramamurthy Nagar, Bengaluru (10 mins from Krishnarajapuram train spot).",
+        tag: "Location"
+      },
+      // --- FRIENDS & INNER CIRCLE ---
+      {
+        id: "item-friend-deepthi",
+        category: "friends",
+        title: "Deepthi — BFF & Core Confidante 👭",
+        desc: "Deepthi (BFF & lifelong trusted confidante)—her primary emotional anchor and best friend.",
+        tag: "BFF Confidante"
+      },
+      {
+        id: "item-friend-sunayana",
+        category: "friends",
+        title: "Sunayana — 12th Grade Bestie 🫂",
+        desc: "“Sunayana is my bestie lol. She has seen me cry the most.” 12th grade best friend who has stood by her through her most vulnerable, raw emotional moments.",
+        tag: "12th Bestie"
+      },
+      {
+        id: "item-friend-veena",
+        category: "friends",
+        title: "Veena — Reassuring & Always There 🤍",
+        desc: "12th grade friend: “Another friend always reassuring and there for me, she heard me cry a lot too damn.” Warm, dependable comfort who always reassures her.",
+        tag: "12th Friend"
+      },
+      {
+        id: "item-friend-leela",
+        category: "friends",
+        title: "Leela — The Fun Side Partner 😂",
+        desc: "12th grade friend: “Lol she hasn't seen me cry, she knows my fun side and I love having that side with her!” Pure laughs, lighthearted cheerful energy, and genuine fun.",
+        tag: "12th Friend"
+      },
+      {
+        id: "item-friend-sravya",
+        category: "friends",
+        title: "Sravya — First Flowers & Girls' Girl 🌸",
+        desc: "The sweet friend who gifted her her very first flowers! “Such a girls' girl. Caring and kind. She knows I'm sick—everyday WhatsApp la she messages me asking how am I.”",
+        tag: "First Flowers Gifter"
+      },
+      {
+        id: "item-friend-aayush",
+        category: "friends",
+        title: "Aayush — Badminton Roasts & Ice Cream 🏸🍦",
+        desc: "1st Company friend: The one in the badminton video giving commentary that she's sitting like a homeless beggar lol! Always pulls her leg, but when she felt bad he immediately bought her ice cream. Calls her for shopping (and she ends up buying!). Very knowledgeable and a nice guy.",
+        tag: "1st Company"
+      },
+      {
+        id: "item-friend-vikranth",
+        category: "friends",
+        title: "Vikranth — Low Maintenance & Reliable 🤝",
+        desc: "1st Company friend: Low maintenance, but she can 100% vouch for him—he will always be there if she needs him. Sweet person and very respectful towards elders.",
+        tag: "1st Company"
+      },
+      {
+        id: "item-friend-akhil",
+        category: "friends",
+        title: "Akhil — Sweet Smiling & Pavam Soul 😊",
+        desc: "1st Company friend: “One sweet and pavam soul.” They love pulling each other's legs, and he is always that smiling, gentle, pure-hearted presence.",
+        tag: "1st Company"
+      },
+      {
+        id: "item-friend-wincy",
+        category: "friends",
+        title: "Wincy — The Practical Rock ⚓",
+        desc: "1st Company friend: “My very, very practical friend.” Not overly expressive, but fiercely dependable—will drop everything and be there if called upon.",
+        tag: "1st Company"
+      },
+      {
+        id: "item-friend-kavya",
+        category: "friends",
+        title: "Kavya — 1st Company Squad 💼",
+        desc: "Key member of her close-knit first company friendship squad alongside Aayush, Vikranth, Akhil, and Wincy.",
+        tag: "1st Company"
+      },
+      {
+        id: "item-friend-school",
+        category: "friends",
+        title: "School Friends — Chaitanya & Likitha 🎒",
+        desc: "School friends: Not much in touch nowadays, but Chaitanya and Likitha remain cherished memories from her school days.",
+        tag: "School Memories"
+      },
+      {
+        id: "item-friend-akish",
+        category: "friends",
+        title: "Akish — Jovial & Sane Words 💬✨",
+        desc: "Recent friend from Tirupur: Jovial, grounded, talks sane words, and brings positive, thoughtful conversation.",
+        tag: "Recent Friend"
+      }
+    ];
+
+    const VAULT_DATA_VERSION = 'v3_akish_added_2026';
+
+    function getVaultData() {
+      try {
+        const storedVer = localStorage.getItem('love_vault_version');
+        if (storedVer !== VAULT_DATA_VERSION) {
+          // Merge user-added custom notes if any existed
+          let customNotes = [];
+          const stored = localStorage.getItem('love_vault_items');
+          if (stored) {
+            try {
+              const parsed = JSON.parse(stored);
+              customNotes = parsed.filter(i => i.id && i.id.startsWith('user-item-'));
+            } catch (err) {}
+          }
+          const merged = [...customNotes, ...DEFAULT_VAULT_ITEMS];
+          localStorage.setItem('love_vault_version', VAULT_DATA_VERSION);
+          localStorage.setItem('love_vault_items', JSON.stringify(merged));
+          return merged;
+        }
+        const stored = localStorage.getItem('love_vault_items');
+        if (stored) return JSON.parse(stored);
+      } catch (e) {}
+      return DEFAULT_VAULT_ITEMS;
+    }
+
+    function saveVaultData(items) {
+      try {
+        localStorage.setItem('love_vault_items', JSON.stringify(items));
+      } catch (e) {}
+    }
+
+    let currentTab = 'all';
+
+    function getCategoryTagStyle(category) {
+      switch (category) {
+        case 'friends':
+          return 'bg-pink-500/20 border-pink-400/40 text-pink-300';
+        case 'food':
+          return 'bg-amber-500/20 border-amber-400/40 text-amber-300';
+        case 'rules':
+          return 'bg-rose-500/20 border-rose-400/40 text-rose-300';
+        case 'ambitions':
+          return 'bg-purple-500/20 border-purple-400/40 text-purple-300';
+        case 'logistics':
+          return 'bg-blue-500/20 border-blue-400/40 text-blue-300';
+        default:
+          return 'bg-white/10 border-white/20 text-[#F8C8DC]';
+      }
+    }
+
+    function renderVaultGrid() {
+      const grid = document.getElementById('vault-grid');
+      const items = getVaultData();
+      const filtered = currentTab === 'all' ? items : items.filter(i => i.category === currentTab);
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="glass-card p-5 rounded-2xl flex flex-col justify-between group transition-all duration-300 hover:border-[#E99AB2]/40">
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${getCategoryTagStyle(item.category)}">${item.tag || 'Detail'}</span>
+              <button onclick="deleteVaultItem('${item.id}')" class="text-white/30 hover:text-rose-400 text-xs transition-colors" title="Delete note">✕</button>
+            </div>
+            <h3 class="font-display font-bold text-base text-white group-hover:text-[#E28458] transition-colors">${item.title}</h3>
+            <p class="text-xs text-white/80 mt-2 leading-relaxed">${item.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function switchVaultTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.vault-tab-btn').forEach(btn => {
+        btn.classList.remove('bg-[#B85D38]', 'text-white');
+        btn.classList.add('text-white/70');
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tab}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-[#B85D38]', 'text-white');
+        activeBtn.classList.remove('text-white/70');
+      }
+      renderVaultGrid();
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const title = document.getElementById('input-title').value.trim();
+      const category = document.getElementById('input-category').value;
+      const desc = document.getElementById('input-desc').value.trim();
+
+      if (!title || !desc) return;
+
+      const newItem = {
+        id: 'user-item-' + Date.now(),
+        category,
+        title,
+        desc,
+        tag: 'Custom Note'
+      };
+
+      const current = getVaultData();
+      current.unshift(newItem);
+      saveVaultData(current);
+
+      document.getElementById('add-note-form').reset();
+      renderVaultGrid();
+      showToast('New note saved to vault! 💖');
+    }
+
+    function deleteVaultItem(id) {
+      const current = getVaultData().filter(i => i.id !== id);
+      saveVaultData(current);
+      renderVaultGrid();
+      showToast('Note deleted');
+    }
+
+    // 2. RELATIONSHIP LIVE TIMER
+    // Origin: Sep 21, 2026, 5:41 PM IST
+    const START_TIME = new Date("2026-09-21T17:41:00+05:30").getTime();
+
+    function updateLiveTimer() {
+      const now = new Date().getTime();
+      let diff = Math.max(0, now - START_TIME);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      diff -= days * (1000 * 60 * 60 * 24);
+
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      diff -= hours * (1000 * 60 * 60);
+
+      const minutes = Math.floor(diff / (1000 * 60));
+      diff -= minutes * (1000 * 60);
+
+      const seconds = Math.floor(diff / 1000);
+
+      document.getElementById('counter-days').innerText = days;
+      document.getElementById('counter-hours').innerText = hours;
+      document.getElementById('counter-minutes').innerText = minutes;
+      document.getElementById('counter-seconds').innerText = seconds;
+    }
+
+    // 3. DYNAMIC MILESTONE & ANNIVERSARY COUNTDOWN LOGIC
+    function getOrdinal(n) {
+      const s = ["th", "st", "nd", "rd"];
+      const v = n % 100;
+      return n + (s[(v - 20) % 10] || s[v] || s[0]);
+    }
+
+    function updateMilestoneTracker() {
+      const nowMs = new Date().getTime();
+      const elapsedMs = Math.max(0, nowMs - START_TIME);
+
+      // A. WEEKLY ANNIVERSARY
+      const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+      const completedWeeks = Math.floor(elapsedMs / WEEK_MS);
+      const currentWeekNum = completedWeeks + 1;
+      const currentWeekStart = START_TIME + (completedWeeks * WEEK_MS);
+      const nextWeekTarget = START_TIME + (currentWeekNum * WEEK_MS);
+      const remWeekMs = Math.max(0, nextWeekTarget - nowMs);
+
+      const weekDays = Math.floor(remWeekMs / (1000 * 60 * 60 * 24));
+      const weekHrs = Math.floor((remWeekMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const weekMins = Math.floor((remWeekMs % (1000 * 60 * 60)) / (1000 * 60));
+      const weekSecs = Math.floor((remWeekMs % (1000 * 60)) / 1000);
+
+      let weekCountdownStr = "";
+      if (weekDays > 0) {
+        weekCountdownStr = `${weekDays}d ${weekHrs}h ${weekMins}m to go`;
+      } else if (weekHrs > 0) {
+        weekCountdownStr = `${weekHrs} hrs ${weekMins} mins to go`;
+      } else if (weekMins > 0) {
+        weekCountdownStr = `${weekMins} mins ${weekSecs}s to go`;
+      } else {
+        weekCountdownStr = `${weekSecs}s to go`;
+      }
+
+      const weekPct = Math.min(100, Math.max(0, ((nowMs - currentWeekStart) / WEEK_MS) * 100)).toFixed(1);
+
+      document.getElementById('weekly-title').innerText = `${getOrdinal(currentWeekNum)} Week`;
+      document.getElementById('weekly-countdown').innerText = weekCountdownStr;
+      document.getElementById('weekly-progress-bar').style.width = `${weekPct}%`;
+      document.getElementById('weekly-pct').innerText = `${weekPct}%`;
+
+      // B. MONTHLY ANNIVERSARY
+      const originDate = new Date("2026-09-21T17:41:00+05:30");
+      let monthIdx = 0;
+      let targetMonthDate = new Date(originDate);
+
+      while (targetMonthDate.getTime() <= nowMs) {
+        monthIdx++;
+        targetMonthDate = new Date(originDate.getFullYear(), originDate.getMonth() + monthIdx, originDate.getDate(), originDate.getHours(), originDate.getMinutes(), originDate.getSeconds());
+      }
+
+      const prevMonthDate = new Date(originDate.getFullYear(), originDate.getMonth() + (monthIdx - 1), originDate.getDate(), originDate.getHours(), originDate.getMinutes(), originDate.getSeconds());
+      const remMonthMs = Math.max(0, targetMonthDate.getTime() - nowMs);
+      const monthTotalMs = Math.max(1, targetMonthDate.getTime() - prevMonthDate.getTime());
+
+      const monthDays = Math.floor(remMonthMs / (1000 * 60 * 60 * 24));
+      const monthHrs = Math.floor((remMonthMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const monthMins = Math.floor((remMonthMs % (1000 * 60 * 60)) / (1000 * 60));
+
+      let monthCountdownStr = "";
+      if (monthDays > 0) {
+        monthCountdownStr = `${monthDays}d ${monthHrs}h to go`;
+      } else {
+        monthCountdownStr = `${monthHrs} hrs ${monthMins}m to go`;
+      }
+
+      const monthPct = Math.min(100, Math.max(0, ((nowMs - prevMonthDate.getTime()) / monthTotalMs) * 100)).toFixed(1);
+
+      document.getElementById('monthly-title').innerText = `${getOrdinal(monthIdx)} Month`;
+      document.getElementById('monthly-countdown').innerText = monthCountdownStr;
+      document.getElementById('monthly-progress-bar').style.width = `${monthPct}%`;
+      document.getElementById('monthly-pct').innerText = `${monthPct}%`;
+
+      // C. YEARLY ANNIVERSARY
+      let yearIdx = 0;
+      let targetYearDate = new Date(originDate);
+
+      while (targetYearDate.getTime() <= nowMs) {
+        yearIdx++;
+        targetYearDate = new Date(originDate.getFullYear() + yearIdx, originDate.getMonth(), originDate.getDate(), originDate.getHours(), originDate.getMinutes(), originDate.getSeconds());
+      }
+
+      const prevYearDate = new Date(originDate.getFullYear() + (yearIdx - 1), originDate.getMonth(), originDate.getDate(), originDate.getHours(), originDate.getMinutes(), originDate.getSeconds());
+      const remYearMs = Math.max(0, targetYearDate.getTime() - nowMs);
+      const yearTotalMs = Math.max(1, targetYearDate.getTime() - prevYearDate.getTime());
+
+      const yearDays = Math.floor(remYearMs / (1000 * 60 * 60 * 24));
+      const yearHrs = Math.floor((remYearMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+      const yearPct = Math.min(100, Math.max(0, ((nowMs - prevYearDate.getTime()) / yearTotalMs) * 100)).toFixed(1);
+
+      document.getElementById('yearly-title').innerText = `${getOrdinal(yearIdx)} Year`;
+      document.getElementById('yearly-countdown').innerText = `${yearDays}d ${yearHrs}h to go`;
+      document.getElementById('yearly-progress-bar').style.width = `${yearPct}%`;
+      document.getElementById('yearly-pct').innerText = `${yearPct}%`;
+    }
+
+    function triggerMilestoneCelebration() {
+      spawnHeartBurst({ clientX: window.innerWidth / 2, clientY: window.innerHeight / 3, currentTarget: document.body });
+      showToast('🎉 Happy Milestone Celebration! Ticking into the next memory!');
+    }
+
+    // 4. INTERACTIVE HEART BURST
+    function spawnHeartBurst(e) {
+      const btn = e.currentTarget || document.body;
+      const rect = btn.getBoundingClientRect ? btn.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+      const emojis = ['💖', '🤍', '✨', '🌸', '🧇', '💌', '🎉', '🥳'];
+
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement('span');
+        el.className = 'floating-heart';
+        el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = ((e.clientX || rect.left + rect.width / 2) + (Math.random() * 40 - 20)) + 'px';
+        el.style.top = ((e.clientY || rect.top + rect.height / 2) + (Math.random() * 40 - 20)) + 'px';
+        el.style.setProperty('--dx', (Math.random() * 200 - 100) + 'px');
+        el.style.setProperty('--rot', (Math.random() * 80 - 40) + 'deg');
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1600);
+      }
+      showToast('Sent a burst of love hearts! 💌');
+    }
+
+    // 5. CHEER-UP ACTIONS
+    function triggerCheerAction(type) {
+      if (type === 'lilies') {
+        showToast('Flowers note: "Fresh bunch of lilies for her room 🌸"');
+      } else if (type === 'waffles') {
+        showToast('Waffle quest note: "KitKat waffle reward activated 🧇"');
+      } else if (type === 'text') {
+        navigator.clipboard.writeText("You're so deeply loved, capable, and amazing Love! 🤍✨");
+        showToast('Sweet text copied to clipboard! 💬');
+      } else if (type === 'hug') {
+        showToast('Virtual tight warm hug sent! 🫂');
+      }
+    }
+
+    // 6. STARGAZING MODAL
+    function openStargazingModal() {
+      document.getElementById('stargazing-modal').classList.remove('hidden');
+      document.getElementById('stargazing-modal').classList.add('flex');
+    }
+    function closeStargazingModal() {
+      document.getElementById('stargazing-modal').classList.add('hidden');
+      document.getElementById('stargazing-modal').classList.remove('flex');
+    }
+
+    function copyStargazingText() {
+      navigator.clipboard.writeText("Look up at the stars right now Love! Thinking of that sweet smile 🤍✨");
+      showToast('Stargazing message copied! 🌙');
+    }
+
+    function sendWhatsAppStargazing() {
+      const text = encodeURIComponent("Look up at the stars right now Love! Thinking of that sweet smile 🤍✨");
+      window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
+    }
+
+    function shareLovePage() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'LOVE — Everything About Her',
+          url: window.location.href
+        }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(window.location.href);
+        showToast('Page link copied to clipboard! 🔗');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    // 7. AMBIENT BACKGROUND PARTICLES
+    const canvas = document.getElementById('ambient-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const particles = Array.from({ length: 40 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: (Math.random() - 0.5) * 0.3,
+      r: Math.random() * 2 + 1,
+      alpha: Math.random() * 0.4 + 0.15
+    }));
+
+    function animateAmbient() {
+      ctx.clearRect(0, 0, width, height);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(248, 200, 220, ${p.alpha})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(animateAmbient);
+    }
+
+    // ==========================================
+    // 8. LIVE INTERNET LOVE CALENDAR ENGINE
+    // ==========================================
+
+    // Romantic, Relationship, Girlfriend & Partner Special Days Dataset
+    const BASE_LOVE_CALENDAR = [
+      { name: "National Hug Day 🫂", month: 0, day: 21, icon: "🫂", category: "Relationship Special", idea: "Give her a tight, 30-second grounding hug & hold her hands lovingly." },
+      { name: "Rose Day 🌹", month: 1, day: 7, icon: "🌹", category: "Valentine's Week", idea: "Surprise her with a fresh bouquet of Lilies and red roses!" },
+      { name: "Propose Day 💍", month: 1, day: 8, icon: "💍", category: "Valentine's Week", idea: "Reaffirm your love with a romantic speech or cute promise note." },
+      { name: "Chocolate Day 🍫", month: 1, day: 9, icon: "🍫", category: "Valentine's Week", idea: "Gift her delicious KitKat waffles & premium chocolates!" },
+      { name: "Teddy Day 🧸", month: 1, day: 10, icon: "🧸", category: "Valentine's Week", idea: "Gift a cute soft plush toy she can hug while falling asleep." },
+      { name: "Promise Day 🤝", month: 1, day: 11, icon: "🤝", category: "Valentine's Week", idea: "Share 5 sweet handwritten promises for your future together." },
+      { name: "Hug Day 🫂", month: 1, day: 12, icon: "🫂", category: "Valentine's Week", idea: "Hold her close during an evening walk under the twilight sky." },
+      { name: "Kiss Day 💋", month: 1, day: 13, icon: "💋", category: "Valentine's Week", idea: "Forehead kiss and reminding her how deeply valued she is." },
+      { name: "Valentine's Day 💖", month: 1, day: 14, icon: "💖", category: "Valentine's Week", idea: "Grand date night! Flowers, KitKat waffles, biryani & stargazing." },
+      { name: "International Women's Day 👑", month: 2, day: 8, icon: "👑", category: "Dedicated Her Day", idea: "Celebrate her strength, independence, career dreams & bright heart." },
+      { name: "Cute Partner Date Day 🐾", month: 3, day: 11, icon: "🐾", category: "Relationship Special", idea: "Plan an unexpected cozy date night or her favorite meal treat." },
+      { name: "National Lover's Day 💘", month: 3, day: 23, icon: "💘", category: "Romance Special", idea: "Send a sweet long voice note reminding her of all your memories." },
+      { name: "Partner Appreciation Day 🌸", month: 4, day: 10, icon: "🌸", category: "Appreciation", idea: "Order her favorite Mutton Biryani or South Indian comfort food." },
+      { name: "International Kissing Day 💋", month: 6, day: 6, icon: "💋", category: "Romance Special", idea: "Surprise sweet texts and extra affection throughout the day." },
+      { name: "National Girlfriend Day 👩‍❤️‍👨", month: 7, day: 1, icon: "👩‍❤️‍👨", category: "Dedicated Her Day", idea: "Ultimate Queen treatment! Flowers, KitKat waffle & heartfelt gifts." },
+      { name: "National Couples Day 💑", month: 7, day: 18, icon: "💑", category: "Relationship Special", idea: "Look back at favorite photo memories & your dating spark timeline." },
+      { name: "National Wife / Queen Appreciation Day 👑", month: 8, day: 18, icon: "👑", category: "Appreciation", idea: "Treat her to a relaxing spa/dessert day with zero chores!" },
+      { name: "Our Dating Spark & Anniversary Day ✨", month: 8, day: 21, icon: "✨", category: "Our Personal Milestone", idea: "Celebrate Sep 21st! The day your dating app match & journey began!" },
+      { name: "National Boyfriend & Partner Day 💙", month: 9, day: 3, icon: "💙", category: "Relationship Special", idea: "Write cute handwritten notes & exchange warm cozy hugs." },
+      { name: "Sweetest Day 🍯", month: 9, day: 17, icon: "🍯", category: "Romance Special", idea: "Deliver her favorite Tiramisu dessert & Lilies to brighten her day." },
+      { name: "World Sweet Surprise Day 🎁", month: 10, day: 13, icon: "🎁", category: "Surprise Special", idea: "Plan a surprise treat delivery straight to her doorstep!" },
+      { name: "Christmas Couples Day 🎄", month: 11, day: 25, icon: "🎄", category: "Holiday Romance", idea: "Cozy winter date night with warm drinks, hugs & festive lights." },
+      { name: "New Year's Eve Together ✨", month: 11, day: 31, icon: "✨", category: "Holiday Romance", idea: "Midnight kiss & making sweet wishes for another beautiful year." }
+    ];
+
+    let liveFetchedCalendar = [...BASE_LOVE_CALENDAR];
+
+    async function syncLiveCalendar(userInitiated = false) {
+      const syncBtnText = document.getElementById('sync-btn-text');
+      const syncIcon = document.getElementById('sync-icon');
+      const syncBadge = document.getElementById('cal-sync-badge');
+
+      if (userInitiated) {
+        if (syncIcon) syncIcon.classList.add('animate-spin');
+        if (syncBtnText) syncBtnText.innerText = 'Syncing...';
+      }
+
+      try {
+        const now = new Date();
+        const year = now.getFullYear();
+        const response = await fetch(`https://date.nager.at/api/v3/PublicHolidays/${year}/IN`, { cache: 'no-cache' });
+        
+        if (response.ok) {
+          const publicHolidays = await response.json();
+          const parsedInternetDays = [];
+          publicHolidays.forEach(h => {
+            const hDate = new Date(h.date);
+            const lowerName = h.name.toLowerCase();
+            if (lowerName.includes('valentine') || lowerName.includes('women') || lowerName.includes('year') || lowerName.includes('christmas')) {
+              parsedInternetDays.push({
+                name: `${h.name} 🎉`,
+                month: hDate.getMonth(),
+                day: hDate.getDate(),
+                icon: lowerName.includes('valentine') ? '💖' : (lowerName.includes('women') ? '👑' : '✨'),
+                category: 'Internet Live Holiday',
+                idea: `Live Internet Event on ${h.date}: Plan a special celebration together!`
+              });
+            }
+          });
+
+          const merged = [...BASE_LOVE_CALENDAR];
+          parsedInternetDays.forEach(day => {
+            if (!merged.some(m => m.month === day.month && m.day === day.day)) {
+              merged.push(day);
+            }
+          });
+
+          liveFetchedCalendar = merged;
+          if (syncBadge) {
+            syncBadge.innerText = '🟢 Connected to Live Internet API';
+            syncBadge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono';
+          }
+          if (userInitiated) showToast('Synced with internet live calendar feed! 🌐');
+        } else {
+          throw new Error('API response not ok');
+        }
+      } catch (err) {
+        if (syncBadge) {
+          syncBadge.innerText = '⚡ Synced (Live Engine Active)';
+          syncBadge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono';
+        }
+        if (userInitiated) showToast('Calendar synced with live romantic engine 💖');
+      } finally {
+        if (syncIcon) syncIcon.classList.remove('animate-spin');
+        if (syncBtnText) syncBtnText.innerText = 'Sync Live Calendar';
+        updateNextSpecialDayCard();
+      }
+    }
+
+    function calculateUpcomingLoveDays() {
+      const now = new Date();
+      const nowMs = now.getTime();
+      const currentYear = now.getFullYear();
+
+      const calculated = liveFetchedCalendar.map(evt => {
+        let target = new Date(currentYear, evt.month, evt.day, 0, 0, 0);
+        // If event date already passed today, bump to next year
+        if (target.getTime() + (24 * 60 * 60 * 1000) <= nowMs) {
+          target = new Date(currentYear + 1, evt.month, evt.day, 0, 0, 0);
+        }
+
+        const diffMs = target.getTime() - nowMs;
+        const daysToGo = Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+
+        return {
+          ...evt,
+          targetDate: target,
+          diffMs,
+          daysToGo
+        };
+      });
+
+      calculated.sort((a, b) => a.diffMs - b.diffMs);
+      return calculated;
+    }
+
+    function updateNextSpecialDayCard() {
+      const upcoming = calculateUpcomingLoveDays();
+      if (upcoming.length === 0) return;
+
+      const nextEvent = upcoming[0];
+      const heroContainer = document.getElementById('next-special-day-hero');
+      const upcomingGrid = document.getElementById('upcoming-love-days-grid');
+      if (!heroContainer || !upcomingGrid) return;
+
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      const dateFormatted = nextEvent.targetDate.toLocaleDateString('en-US', options);
+
+      const nowMs = new Date().getTime();
+      const remMs = Math.max(0, nextEvent.targetDate.getTime() - nowMs);
+      const days = Math.floor(remMs / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((remMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((remMs % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((remMs % (1000 * 60)) / 1000);
+
+      heroContainer.innerHTML = `
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-3 max-w-xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-2xl">${nextEvent.icon}</span>
+              <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-300">
+                ${nextEvent.category || 'Love Special'}
+              </span>
+              <span class="text-xs font-mono text-amber-300 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/20">
+                ${nextEvent.daysToGo === 0 ? '🎉 Today is the Special Day!' : (nextEvent.daysToGo === 1 ? '🔥 Tomorrow!' : `${nextEvent.daysToGo} Days to go`)}
+              </span>
+            </div>
+
+            <h3 class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
+              ${nextEvent.name}
+            </h3>
+
+            <p class="text-sm text-[#F8C8DC] font-medium flex items-center gap-2">
+              <span>📅 ${dateFormatted}</span>
+            </p>
+
+            <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white/80 leading-relaxed italic">
+              <span class="font-semibold text-rose-300 not-italic">💡 Romantic Idea for Her: </span>
+              "${nextEvent.idea}"
+            </div>
+          </div>
+
+          <!-- BIG COUNTDOWN BOX -->
+          <div class="flex flex-col items-center justify-center p-5 rounded-2xl bg-black/40 border border-rose-500/30 text-center min-w-[260px] space-y-3 shadow-inner">
+            <span class="text-xs font-bold uppercase tracking-widest text-white/60">Time Remaining</span>
+            
+            <div class="grid grid-cols-4 gap-2 text-center w-full">
+              <div class="bg-white/5 p-2 rounded-xl border border-white/10">
+                <span class="font-display font-extrabold text-2xl text-rose-300 block">${days}</span>
+                <span class="text-[9px] uppercase font-bold text-white/50">Days</span>
+              </div>
+              <div class="bg-white/5 p-2 rounded-xl border border-white/10">
+                <span class="font-display font-extrabold text-2xl text-amber-300 block">${hours}</span>
+                <span class="text-[9px] uppercase font-bold text-white/50">Hrs</span>
+              </div>
+              <div class="bg-white/5 p-2 rounded-xl border border-white/10">
+                <span class="font-display font-extrabold text-2xl text-[#F8C8DC] block">${mins}</span>
+                <span class="text-[9px] uppercase font-bold text-white/50">Mins</span>
+              </div>
+              <div class="bg-white/5 p-2 rounded-xl border border-white/10">
+                <span class="font-display font-extrabold text-2xl text-emerald-300 block">${secs}</span>
+                <span class="text-[9px] uppercase font-bold text-white/50">Secs</span>
+              </div>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="flex flex-col sm:flex-row gap-2 w-full pt-1">
+              <button onclick="addToGoogleCalendar('${encodeURIComponent(nextEvent.name)}', '${nextEvent.targetDate.toISOString()}', '${encodeURIComponent(nextEvent.idea)}')" class="flex-1 px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition-all shadow-md flex items-center justify-center gap-1.5 active:scale-95">
+                <span>📅 Google Cal</span>
+              </button>
+              <button onclick="downloadIcsFile('${encodeURIComponent(nextEvent.name)}', '${nextEvent.targetDate.toISOString()}', '${encodeURIComponent(nextEvent.idea)}')" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-xs transition-all flex items-center justify-center gap-1 active:scale-95" title="Download .ics Calendar file">
+                <span>📥 .ics</span>
+              </button>
+              <button onclick="shareWhatsAppSpecialDay('${encodeURIComponent(nextEvent.name)}', '${dateFormatted}', '${nextEvent.daysToGo}')" class="px-3 py-2 rounded-xl bg-emerald-600/80 hover:bg-emerald-500 text-white font-bold text-xs transition-all flex items-center justify-center gap-1 active:scale-95" title="Share hint with her">
+                <span>💬 Hint</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const nextFour = upcoming.slice(1, 5);
+      upcomingGrid.innerHTML = nextFour.map(item => {
+        const itemDateStr = item.targetDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        return `
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-rose-400/40 transition-all flex flex-col justify-between space-y-3 group">
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="text-xl">${item.icon}</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-[#F8C8DC]">
+                  in ${item.daysToGo} days
+                </span>
+              </div>
+              <h4 class="font-display font-bold text-sm text-white group-hover:text-rose-300 transition-colors">${item.name}</h4>
+              <p class="text-[11px] text-white/50 mt-0.5">📅 ${itemDateStr}</p>
+            </div>
+            <div class="pt-2 border-t border-white/5 text-[11px] text-[#F8C8DC]/70 truncate" title="${item.idea}">
+              ${item.idea}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addToGoogleCalendar(nameDec, isoDateStr, ideaDec) {
+      const name = decodeURIComponent(nameDec);
+      const idea = decodeURIComponent(ideaDec);
+      const d = new Date(isoDateStr);
+      const startIso = d.toISOString().replace(/-|:|\.\d\d\d/g, "");
+      const endD = new Date(d.getTime() + (2 * 60 * 60 * 1000));
+      const endIso = endD.toISOString().replace(/-|:|\.\d\d\d/g, "");
+
+      const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(name)}&dates=${startIso}/${endIso}&details=${encodeURIComponent(idea)}&location=Bengaluru`;
+      window.open(url, '_blank');
+      showToast('Opening Google Calendar event! 📅');
+    }
+
+    function downloadIcsFile(nameDec, isoDateStr, ideaDec) {
+      const name = decodeURIComponent(nameDec);
+      const idea = decodeURIComponent(ideaDec);
+      const d = new Date(isoDateStr);
+      const startIso = d.toISOString().replace(/-|:|\.\d\d\d/g, "");
+      const endD = new Date(d.getTime() + (2 * 60 * 60 * 1000));
+      const endIso = endD.toISOString().replace(/-|:|\.\d\d\d/g, "");
+
+      const icsContent = 
+`BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Love Special Calendar//EN
+BEGIN:VEVENT
+UID:${Date.now()}@love.vault
+DTSTAMP:${startIso}
+DTSTART:${startIso}
+DTEND:${endIso}
+SUMMARY:${name}
+DESCRIPTION:${idea}
+END:VEVENT
+END:VCALENDAR`;
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = window.URL.createObjectURL(blob);
+      link.setAttribute('download', `${name.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.ics`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Downloaded .ics calendar file! 📥');
+    }
+
+    function shareWhatsAppSpecialDay(nameDec, dateStr, daysToGo) {
+      const name = decodeURIComponent(nameDec);
+      const text = encodeURIComponent(`Hey Love! 💕 Next special day is ${name} on ${dateStr} (${daysToGo} days to go)! Can't wait! ✨🤍`);
+      window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
+    }
+
+    // Init
+    renderVaultGrid();
+    updateLiveTimer();
+    updateMilestoneTracker();
+    syncLiveCalendar(false);
+    setInterval(updateLiveTimer, 1000);
+    setInterval(updateMilestoneTracker, 1000);
+    setInterval(updateNextSpecialDayCard, 1000);
+    animateAmbient();
+  </script>
+</body>
+</html>

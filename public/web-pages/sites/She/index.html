@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHE — Dedicated Web Apps Hub 💖</title>
+  <!-- PIN Authentication Guard -->
+  <script src="auth.js"></script>
+  <meta name="description" content="A special menu and gateway featuring dedicated websites created for her with love by Ugesh." />
+  <meta property="og:title" content="SHE — Dedicated Web Apps Hub" />
+  <meta property="og:description" content="Explore pages created for her — Our First Chapter Keepsake Book, LOVE Vault, Floral Surprise, and more." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'terracotta': '#B85D38',
+            'terracotta-light': '#E28458',
+            'warm-bg': '#0F0C15',
+            'blush-pink': '#F8C8DC',
+            'rose-accent': '#E99AB2',
+            'champagne-gold': '#F4D58D',
+          },
+          fontFamily: {
+            script: ['Caveat', 'cursive'],
+            display: ['Outfit', 'sans-serif'],
+            body: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0F0C15;
+      color: #F8F6F0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glass-card {
+      background: rgba(25, 20, 34, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(248, 200, 220, 0.12);
+      transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .glass-card:hover {
+      background: rgba(38, 30, 52, 0.9);
+      border-color: rgba(233, 154, 178, 0.4);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), 0 0 25px rgba(184, 93, 56, 0.25);
+      transform: translateY(-4px);
+    }
+
+    .pulse-glow {
+      animation: pulseGlow 3s infinite alternate;
+    }
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 20px rgba(184, 93, 56, 0.3); }
+      100% { box-shadow: 0 0 40px rgba(248, 200, 220, 0.6); }
+    }
+  </style>
+</head>
+<body class="bg-[#0F0C15] text-[#F8F6F0] antialiased selection:bg-[#B85D38] selection:text-white">
+
+  <!-- Ambient Particles Canvas -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-[#0F0C15]/80 border-b border-[#F8C8DC]/10 px-4 sm:px-8 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <a href="../../../web-pages.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-[#E99AB2]/40 text-xs font-semibold text-[#F8C8DC] transition-all hover:bg-white/10">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        <span>Web Pages</span>
+      </a>
+      <a href="../../../index.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-white/30 text-xs font-medium text-white/70 transition-all hover:bg-white/10">
+        <span>Portfolio Home</span>
+      </a>
+    </div>
+
+    <span class="font-display font-extrabold text-xl text-white tracking-widest flex items-center gap-2">
+      SHE <span class="text-xs font-normal px-2.5 py-0.5 rounded-full bg-[#B85D38]/30 border border-[#B85D38]/50 text-[#E28458]">Sites Gateway</span>
+    </span>
+  </header>
+
+  <!-- Main Container -->
+  <main class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+
+    <!-- HERO HEADER SECTION -->
+    <section class="text-center space-y-4 max-w-2xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#B85D38]/20 border border-[#B85D38]/40 text-[#F8C8DC] text-xs font-semibold select-none shadow-sm">
+        <span>💖</span>
+        <span>Dedicated Digital Space for Her</span>
+      </div>
+
+      <h1 class="font-display font-extrabold text-4xl sm:text-6xl text-white tracking-tight leading-tight">
+        Dedicated Websites for <span class="bg-gradient-to-r from-[#F8C8DC] via-[#E28458] to-[#F4D58D] bg-clip-text text-transparent">SHE</span>
+      </h1>
+
+      <p class="font-script text-2xl text-[#F4D58D]">
+        “Every page created with a story, a feeling, & pure love.”
+      </p>
+
+      <p class="text-sm text-white/70 leading-relaxed">
+        Select a site from her collection below — share how your heart feels in <strong>How’s Your Day?</strong>, flip through our memory pages in <strong>Our First Chapter</strong>, explore her vault &amp; favorites in <strong>LOVE</strong>, discover the pastel lilies in <strong>Floral Surprise</strong>, or take a gentle breath in <strong>A Little Softness</strong>.
+      </p>
+    </section>
+
+    <!-- WEBSITES MENU GRID -->
+    <section class="space-y-6">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h2 class="font-display font-bold text-xl text-white flex items-center gap-2">
+          <span>Explore Sites Menu</span>
+        </h2>
+        <span class="text-xs text-[#F8C8DC]/60">Click any card to open page</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- 1. HOW'S YOUR DAY (DAILY MOOD CHECK-IN & GAMES SANCTUARY) -->
+        <a href="Hows_your_day/index.html" class="glass-card p-6 sm:p-8 rounded-3xl group relative overflow-hidden flex flex-col justify-between hover:border-[#F2BED9]/40 border-pink-400/30 pulse-glow">
+          <div class="absolute -top-12 -right-12 w-40 h-40 bg-pink-500/20 rounded-full blur-2xl group-hover:scale-125 transition-transform pointer-events-none"></div>
+
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-[#C85A8E]/25 border border-[#C85A8E]/50 text-[#F8C8DC] text-[11px] font-bold uppercase tracking-wider">
+                DAILY SANCTUARY • FOR SREE ☁️
+              </span>
+              <span class="text-2xl group-hover:scale-125 transition-transform">🪷</span>
+            </div>
+
+            <h3 class="font-display font-extrabold text-2xl text-white group-hover:text-[#F8C8DC] transition-colors">
+              How’s Your Day? — Hey Sree ☁️
+            </h3>
+
+            <p class="text-xs text-white/80 mt-2 leading-relaxed">
+              Her personal sanctuary with 8 mood check-ins, handwritten comfort notes sent straight to him, cozy mini-games (Zen Koi Pond &amp; Plant Watering), full arcade games (Feed the Zoo, 3D Backrooms, Escape Road), and an interactive blooming lily garden.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-bold text-[#F8C8DC] group-hover:text-white">
+            <span>Open How’s Your Day?</span>
+            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </div>
+        </a>
+
+        <!-- 2. LOVE (MAIN FEATURED PAGE) -->
+        <a href="love.html" class="glass-card p-6 sm:p-8 rounded-3xl group relative overflow-hidden flex flex-col justify-between pulse-glow border-[#B85D38]/40">
+          <div class="absolute -top-12 -right-12 w-40 h-40 bg-[#B85D38]/20 rounded-full blur-2xl group-hover:scale-125 transition-transform pointer-events-none"></div>
+
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-[#B85D38]/30 border border-[#B85D38]/60 text-[#E28458] text-[11px] font-bold uppercase tracking-wider">
+                MAIN PAGE • FEATURED 💖
+              </span>
+              <span class="text-2xl group-hover:scale-125 transition-transform">💌</span>
+            </div>
+
+            <h3 class="font-display font-extrabold text-2xl text-white group-hover:text-[#F8C8DC] transition-colors">
+              LOVE — Everything About Her
+            </h3>
+
+            <p class="text-xs text-white/80 mt-2 leading-relaxed">
+              Her culinary favorites (Biryani, Waffles, Tiramisu), cute rules, dreams, key details, live relationship timer, and stargazing mode.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-bold text-[#E28458] group-hover:text-white">
+            <span>Explore LOVE Page</span>
+            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </div>
+        </a>
+
+        <!-- 2. OUR FIRST CHAPTER (1-MONTH KEEPSAKE STORYBOOK) -->
+        <a href="1-month-book/index.html" class="glass-card p-6 sm:p-8 rounded-3xl group relative overflow-hidden flex flex-col justify-between hover:border-[#F4D58D]/40 border-amber-500/25">
+          <div class="absolute -top-12 -right-12 w-40 h-40 bg-[#F4D58D]/15 rounded-full blur-2xl group-hover:scale-125 transition-transform pointer-events-none"></div>
+
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-[#F4D58D] text-[11px] font-bold uppercase tracking-wider">
+                1-MONTH ANNIVERSARY • 3D BOOKLET 📖
+              </span>
+              <span class="text-2xl group-hover:scale-125 transition-transform">✨</span>
+            </div>
+
+            <h3 class="font-display font-extrabold text-2xl text-white group-hover:text-[#F4D58D] transition-colors">
+              Our First Chapter — Keepsake Book
+            </h3>
+
+            <p class="text-xs text-white/80 mt-2 leading-relaxed">
+              A realistic physical 3D anniversary storybook for Boo ♡ Sree with turnable pages, memory milestones, ambient dust motes, page sounds, and a heartfelt personal letter.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-bold text-[#F4D58D] group-hover:text-white">
+            <span>Open 3D Keepsake Booklet</span>
+            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </div>
+        </a>
+
+        <!-- 3. FLORAL SURPRISE (THE FLOWER PAGE) -->
+        <a href="floral.html" class="glass-card p-6 sm:p-8 rounded-3xl group relative overflow-hidden flex flex-col justify-between hover:border-pink-300/40">
+          <div class="absolute -top-12 -right-12 w-40 h-40 bg-pink-500/10 rounded-full blur-2xl group-hover:scale-125 transition-transform pointer-events-none"></div>
+
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-pink-500/20 border border-pink-400/40 text-pink-300 text-[11px] font-bold uppercase tracking-wider">
+                FLORAL SURPRISE 🌸
+              </span>
+              <span class="text-2xl group-hover:scale-125 transition-transform">🌺</span>
+            </div>
+
+            <h3 class="font-display font-extrabold text-2xl text-white group-hover:text-pink-200 transition-colors">
+              A Little Something for You
+            </h3>
+
+            <p class="text-xs text-white/80 mt-2 leading-relaxed">
+              A sweet, lighthearted floral surprise featuring interactive pastel lilies, glowing ribbons, gentle animations, and a heartfelt note.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-bold text-pink-300 group-hover:text-white">
+            <span>Open Floral Surprise</span>
+            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </div>
+        </a>
+
+        <!-- 4. A LITTLE SOFTNESS (FEEL BETTER SANCTUARY) -->
+        <a href="feel-better.html" class="glass-card p-6 sm:p-8 rounded-3xl group relative overflow-hidden flex flex-col justify-between hover:border-rose-300/40 border-rose-400/20">
+          <div class="absolute -top-12 -right-12 w-40 h-40 bg-rose-500/15 rounded-full blur-2xl group-hover:scale-125 transition-transform pointer-events-none"></div>
+
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-300 text-[11px] font-bold uppercase tracking-wider">
+                FEEL BETTER • SANCTUARY 🤍
+              </span>
+              <span class="text-2xl group-hover:scale-125 transition-transform">🌸</span>
+            </div>
+
+            <h3 class="font-display font-extrabold text-2xl text-white group-hover:text-rose-200 transition-colors">
+              A Little Softness for You
+            </h3>
+
+            <p class="text-xs text-white/80 mt-2 leading-relaxed">
+              A gentle comfort sanctuary with blooming lilies, ambient chimes, a guided breathing bubble, and heartfelt notes with a sweet KitKat Waffle surprise.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-bold text-rose-300 group-hover:text-white">
+            <span>Enter Comfort Sanctuary</span>
+            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </div>
+        </a>
+
+        <!-- 5. UPCOMING PAGE: STARGAZING NIGHTS -->
+        <div class="glass-card p-6 sm:p-8 rounded-3xl relative overflow-hidden flex flex-col justify-between opacity-75 border-amber-500/20">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
+                UPCOMING 🌌
+              </span>
+              <span class="text-2xl">🌙</span>
+            </div>
+
+            <h3 class="font-display font-bold text-xl text-white">
+              Stargazing Nights Simulator
+            </h3>
+
+            <p class="text-xs text-white/70 mt-2 leading-relaxed">
+              An ambient Bangalore twilight sky experience under the same evening stars with gentle music & custom messages.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-amber-300/70 font-mono">
+            <span>In Construction • Coming Soon</span>
+            <span>✨</span>
+          </div>
+        </div>
+
+        <!-- 6. UPCOMING PAGE: OUR LOVE STORY GALLERY -->
+        <div class="glass-card p-6 sm:p-8 rounded-3xl relative overflow-hidden flex flex-col justify-between opacity-75 border-purple-500/20">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-purple-500/20 border border-purple-400/30 text-purple-300 text-[11px] font-bold uppercase tracking-wider">
+                UPCOMING 📸
+              </span>
+              <span class="text-2xl">📷</span>
+            </div>
+
+            <h3 class="font-display font-bold text-xl text-white">
+              Our Love Story & Memories
+            </h3>
+
+            <p class="text-xs text-white/70 mt-2 leading-relaxed">
+              A photo memory canvas & milestone timeline celebrating dates, coffee talks, sunset walks, and shared laughter.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-purple-300/70 font-mono">
+            <span>In Construction • Coming Soon</span>
+            <span>✨</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="pt-8 border-t border-white/10 text-center text-xs text-white/50 space-y-2">
+      <p>Crafted with love by Ugesh Ragavan • Bengaluru 2026</p>
+      <p class="text-[11px] text-white/40">Dedicated Hub for Her Websites</p>
+    </footer>
+
+  </main>
+
+  <script>
+    const canvas = document.getElementById('ambient-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const particles = Array.from({ length: 35 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: (Math.random() - 0.5) * 0.3,
+      r: Math.random() * 2 + 1,
+      alpha: Math.random() * 0.4 + 0.15
+    }));
+
+    function animateAmbient() {
+      ctx.clearRect(0, 0, width, height);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(248, 200, 220, ${p.alpha})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(animateAmbient);
+    }
+    animateAmbient();
+  </script>
+</body>
+</html>
