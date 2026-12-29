@@ -164,6 +164,64 @@
       background: var(--win11-blue);
       color: #fff;
     }
+    body.theme-light .clock-widget-location {
+      background: rgba(3, 105, 161, 0.12);
+      color: #0369a1;
+      border-color: rgba(3, 105, 161, 0.28);
+    }
+    body.theme-light .explorer-nav-item:hover {
+      background: rgba(0, 0, 0, 0.06);
+      color: #0f172a;
+    }
+    body.theme-light .explorer-nav-item.active {
+      background: rgba(3, 105, 161, 0.14);
+      color: #0369a1;
+    }
+    body.theme-light .portal-pill-badge {
+      background: rgba(15, 23, 42, 0.12) !important;
+      color: #0f172a !important;
+    }
+    body.theme-light .settings-jump-eng {
+      background: rgba(3, 105, 161, 0.12) !important;
+      color: #0369a1 !important;
+      border-color: rgba(3, 105, 161, 0.45) !important;
+    }
+    body.theme-light .settings-jump-hub {
+      background: rgba(194, 65, 12, 0.12) !important;
+      color: #c2410c !important;
+      border-color: rgba(194, 65, 12, 0.45) !important;
+    }
+    body.theme-light .settings-jump-home {
+      background: rgba(15, 23, 42, 0.06) !important;
+      border-color: rgba(15, 23, 42, 0.16) !important;
+    }
+    body.theme-light .yt-channel-link {
+      background: rgba(15, 23, 42, 0.06) !important;
+      border-color: rgba(15, 23, 42, 0.16) !important;
+    }
+    body.theme-light .taskbar-btn.running::after {
+      background: #475569;
+    }
+    body.theme-light .win-control-btn {
+      color: #1e293b;
+    }
+    body.theme-light .win-control-btn:hover {
+      background: rgba(0, 0, 0, 0.08);
+    }
+    body.theme-light .win-control-btn.close:hover {
+      background: #dc2626;
+      color: #ffffff;
+    }
+    body.theme-light .vibe-sound-btn {
+      color: #0f172a;
+      background: rgba(15, 23, 42, 0.06);
+      border-color: rgba(15, 23, 42, 0.14);
+    }
+    body.theme-light .vibe-sound-btn.active {
+      background: var(--win11-blue);
+      color: #ffffff;
+      border-color: var(--win11-blue);
+    }
 
     /* Cyber Glow Theme */
     body.theme-cyber {
@@ -611,7 +669,16 @@
       background: #00c6ff;
     }
 
-    /* Active Indicator Pill under taskbar apps */
+    /* Indicator Pill under taskbar apps (running = minimized, active = open & focused) */
+    .taskbar-btn.running::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      width: 6px;
+      height: 3px;
+      background: var(--text-muted);
+      border-radius: 2px;
+    }
     .taskbar-btn.active::after {
       content: '';
       position: absolute;
@@ -621,15 +688,6 @@
       background: var(--win11-blue);
       border-radius: 2px;
       box-shadow: 0 0 6px var(--win11-blue);
-    }
-    .taskbar-btn.running::after {
-      content: '';
-      position: absolute;
-      bottom: 2px;
-      width: 6px;
-      height: 3px;
-      background: var(--text-muted);
-      border-radius: 2px;
     }
 
     /* Taskbar Right: System Tray */
@@ -1523,6 +1581,36 @@
     }
     body.theme-light .creator-home-link { color: var(--win11-blue); }
     .creator-home-link:hover { text-decoration: underline; }
+    .creator-theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--mica-border-light);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+    .creator-theme-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: var(--win11-blue-glow);
+    }
+    .creator-theme-btn:active { transform: scale(0.96); }
+    body.theme-light .creator-theme-btn {
+      background: rgba(15, 23, 42, 0.06);
+      border-color: rgba(15, 23, 42, 0.16);
+      color: #0f172a;
+    }
+    body.theme-light .creator-theme-btn:hover {
+      background: rgba(15, 23, 42, 0.12);
+      border-color: rgba(3, 105, 161, 0.45);
+    }
     .taskbar-home-link {
       display: inline-flex;
       align-items: center;
@@ -1899,11 +1987,14 @@
     })();
   </script>
 
-  <!-- ── Persistent Header Name & Back to Home Bar ── -->
-  <header class="creator-home-bar" aria-label="Site navigation">
+  <!-- ── Persistent Header Name & Theme Toggle Bar ── -->
+  <header class="creator-home-bar" aria-label="Site controls">
     <a href="../home.html" class="creator-home-brand" title="Back to main page">ugesh.ragavan</a>
     <span class="creator-home-sep" aria-hidden="true"></span>
-    <a href="../home.html" class="creator-home-link">← Back to Home</a>
+    <button type="button" class="creator-theme-btn" id="creatorThemeBtn" onclick="toggleLightDark()" aria-label="Toggle dark or light mode" title="Toggle dark / light mode">
+      <span id="creatorThemeIcon" aria-hidden="true">☀</span>
+      <span id="creatorThemeLabel">Light</span>
+    </button>
   </header>
 
   <!-- ── Main Desktop Environment ── -->
@@ -2054,7 +2145,7 @@
        ═══════════════════════════════════════════════════════════ -->
 
   <!-- ── 1. FILE EXPLORER (Creative Showcase & Segregated Folders) ── -->
-  <div class="win11-window" id="win-explorer" style="top:50px; left:80px; width:820px; height:540px;">
+  <div class="win11-window minimized" id="win-explorer" style="top:50px; left:80px; width:820px; height:540px;">
     <div class="window-titlebar" onmousedown="startDrag(event, 'win-explorer')">
       <div class="window-title-left">
         <span class="window-title-icon">📁</span>
@@ -2213,7 +2304,7 @@
             </div>
             <div style="display:flex; gap:6px; flex-shrink:0;">
               <a id="ytWatchExternal" href="https://www.youtube.com/watch?v=8oITc7uocn4" target="_blank" rel="noopener noreferrer" style="font-size:0.74rem; font-weight:700; color:#ef4444; padding:6px 10px; background:rgba(239,68,68,0.16); border:1px solid rgba(239,68,68,0.35); border-radius:6px; text-decoration:none; white-space:nowrap;">YouTube ↗</a>
-              <a href="https://www.youtube.com/@Ugesh.Ragavan" target="_blank" rel="noopener noreferrer" style="font-size:0.74rem; font-weight:700; color:var(--text-main); padding:6px 10px; background:rgba(255,255,255,0.08); border:1px solid var(--mica-border); border-radius:6px; text-decoration:none; white-space:nowrap;">Channel ↗</a>
+              <a href="https://www.youtube.com/@Ugesh.Ragavan" target="_blank" rel="noopener noreferrer" class="yt-channel-link" style="font-size:0.74rem; font-weight:700; color:var(--text-main); padding:6px 10px; background:rgba(255,255,255,0.08); border:1px solid var(--mica-border); border-radius:6px; text-decoration:none; white-space:nowrap;">Channel ↗</a>
             </div>
           </div>
         </div>
@@ -2322,9 +2413,9 @@
         <a href="../web-pages.html" target="_blank" style="background:linear-gradient(135deg, rgba(236,72,153,0.15) 0%, rgba(139,92,246,0.18) 100%); border:1px solid rgba(248,200,220,0.35); border-radius:var(--radius-md); padding:16px; text-decoration:none; color:var(--text-main); display:flex; align-items:center; gap:14px; transition:transform 0.2s; grid-column: 1 / -1;">
           <div style="font-size:2.4rem;">🌐</div>
           <div>
-            <div style="font-size:1.05rem; font-weight:800; color:#fff; display:flex; align-items:center; gap:8px;">
+            <div style="font-size:1.05rem; font-weight:800; color:var(--text-main); display:flex; align-items:center; gap:8px;">
               <span>Web Pages Hub</span>
-              <span style="font-size:0.65rem; background:rgba(255,255,255,0.15); padding:2px 8px; border-radius:12px; color:#f8fafc;">PORTAL</span>
+              <span class="portal-pill-badge" style="font-size:0.65rem; background:rgba(255,255,255,0.15); padding:2px 8px; border-radius:12px; color:#f8fafc;">PORTAL</span>
             </div>
             <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Dedicated portal featuring SHE Hub & Yasakka's 30th Birthday Universe</div>
             <span style="font-size:0.72rem; color:var(--win11-blue); font-weight:700; margin-top:4px; display:inline-block;">Open Web Pages Portal ↗</span>
@@ -2454,7 +2545,7 @@
         <div>
           <h4 style="font-size:0.85rem; font-weight:800; margin-bottom:10px;">🎨 Color Mode:</h4>
           <div style="display:flex; gap:10px;">
-            <button onclick="setTheme('dark')" style="padding:8px 16px; border-radius:var(--radius-sm); background:rgba(255,255,255,0.1); border:1px solid var(--mica-border); color:#fff; font-weight:700; cursor:pointer;">Dark Mica</button>
+            <button onclick="setTheme('dark')" style="padding:8px 16px; border-radius:var(--radius-sm); background:#1e293b; border:1px solid rgba(148,163,184,0.35); color:#f8fafc; font-weight:700; cursor:pointer;">Dark Mica</button>
             <button onclick="setTheme('light')" style="padding:8px 16px; border-radius:var(--radius-sm); background:#fff; color:#000; border:1px solid #ccc; font-weight:700; cursor:pointer;">Light Bloom</button>
             <button onclick="setTheme('cyber')" style="padding:8px 16px; border-radius:var(--radius-sm); background:#060a14; color:#00f0ff; border:1px solid #00f0ff; font-weight:700; cursor:pointer;">Cyber Synth</button>
           </div>
@@ -2464,9 +2555,9 @@
         <div style="padding-top:10px; border-top:1px solid var(--mica-border);">
           <h4 style="font-size:0.85rem; font-weight:800; margin-bottom:6px;">💼 Switch Persona:</h4>
           <div style="display:flex; gap:10px;">
-            <a href="Engineer.html" style="padding:8px 14px; background:rgba(0,120,212,0.2); border:1px solid var(--win11-blue); color:#38bdf8; border-radius:var(--radius-sm); text-decoration:none; font-size:0.8rem; font-weight:700;">💻 Switch to Engineer Mode</a>
-            <a href="main.html" style="padding:8px 14px; background:rgba(255,140,0,0.2); border:1px solid #ff8c00; color:#fb923c; border-radius:var(--radius-sm); text-decoration:none; font-size:0.8rem; font-weight:700;">🕹️ Class Select Screen</a>
-            <a href="../home.html" style="padding:8px 14px; background:rgba(255,255,255,0.1); border:1px solid var(--mica-border); color:var(--text-main); border-radius:var(--radius-sm); text-decoration:none; font-size:0.8rem; font-weight:700;">← Back to Home</a>
+            <a href="Engineer.html" class="settings-jump-eng" style="padding:8px 14px; background:rgba(0,120,212,0.2); border:1px solid var(--win11-blue); color:#38bdf8; border-radius:var(--radius-sm); text-decoration:none; font-size:0.8rem; font-weight:700;">💻 Switch to Engineer Mode</a>
+            <a href="main.html" class="settings-jump-hub" style="padding:8px 14px; background:rgba(255,140,0,0.2); border:1px solid #ff8c00; color:#fb923c; border-radius:var(--radius-sm); text-decoration:none; font-size:0.8rem; font-weight:700;">🕹️ Class Select Screen</a>
+            <a href="../home.html" class="settings-jump-home" style="padding:8px 14px; background:rgba(255,255,255,0.1); border:1px solid var(--mica-border); color:var(--text-main); border-radius:var(--radius-sm); text-decoration:none; font-size:0.8rem; font-weight:700;">← Back to Home</a>
           </div>
         </div>
 
@@ -2712,7 +2803,7 @@
       </button>
 
       <!-- Task View / File Explorer -->
-      <button class="taskbar-btn active" id="tb-explorer" onclick="toggleApp('win-explorer')" title="File Explorer">
+      <button class="taskbar-btn running" id="tb-explorer" onclick="toggleApp('win-explorer')" title="File Explorer">
         📁
       </button>
 
@@ -3456,10 +3547,17 @@ THE CREATOR MANIFESTO
     function syncThemeTileUI() {
       const icon = document.getElementById('themeTileIcon');
       const label = document.getElementById('themeTileLabel');
+      const barIcon = document.getElementById('creatorThemeIcon');
+      const barLabel = document.getElementById('creatorThemeLabel');
+      const barBtn = document.getElementById('creatorThemeBtn');
       const isLight = document.body.classList.contains('theme-light');
       const isCyber = document.body.classList.contains('theme-cyber');
+      document.documentElement.classList.toggle('theme-light', isLight);
       if (icon) icon.textContent = isLight ? '☀' : isCyber ? '⚡' : '☾';
       if (label) label.textContent = isLight ? 'Light' : isCyber ? 'Cyber' : 'Dark';
+      if (barIcon) barIcon.textContent = isLight ? '☾' : '☀';
+      if (barLabel) barLabel.textContent = isLight ? 'Dark' : 'Light';
+      if (barBtn) barBtn.setAttribute('aria-pressed', String(isLight));
     }
 
     function setTheme(themeName) {
@@ -3469,6 +3567,11 @@ THE CREATOR MANIFESTO
         localStorage.setItem('ugesh-portfolio-theme', themeName);
       } catch (e) {}
       syncThemeTileUI();
+    }
+
+    function toggleLightDark() {
+      const isLight = document.body.classList.contains('theme-light');
+      setTheme(isLight ? 'dark' : 'light');
     }
 
     function toggleThemeQuick() {
@@ -3814,7 +3917,7 @@ THE CREATOR MANIFESTO
 இனியும் பிரிவினை பார்ப்போமானால் இப்பார் அழியும் அதற்காக!`,
         theme: 'sticky-yellow',
         x: rightX,
-        y: 26,
+        y: 72,
         rotate: -0.8,
         width: noteW
       });
@@ -3823,7 +3926,7 @@ THE CREATOR MANIFESTO
     function addDesktopStickyNote(customText) {
       const theme = STICKY_THEMES[stickyCount % STICKY_THEMES.length];
       const baseX = Math.max(240, window.innerWidth - 270 - (stickyCount % 4) * 26);
-      const baseY = 48 + (stickyCount % 5) * 34;
+      const baseY = 72 + (stickyCount % 5) * 34;
       createDesktopSticky({
         title: 'Quick Note',
         text: customText || 'Write a creative idea or note here...',

@@ -1808,35 +1808,81 @@
     html.theme-light {
       color-scheme: light;
       --bg: #f4f6fb;
-      --surface: rgba(255, 255, 255, 0.88);
+      --surface: rgba(255, 255, 255, 0.92);
       --surface-solid: #ffffff;
-      --surface-hover: rgba(248, 250, 255, 0.98);
-      --border: rgba(15, 23, 42, 0.12);
-      --border-strong: rgba(15, 23, 42, 0.24);
+      --surface-hover: #ffffff;
+      --border: rgba(15, 23, 42, 0.13);
+      --border-strong: rgba(15, 23, 42, 0.26);
       --cyan: #0369a1;
-      --lime: #15803d;
+      --blue: #1d4ed8;
+      --orange: #c2410c;
+      --pink: #be185d;
+      --violet: #6d28d9;
+      --lime: #047857;
+      --gold: #b45309;
       --text: #0f172a;
       --text-secondary: #334155;
-      --text-muted: #52607a;
+      --text-muted: #475569;
       --theme-glow-1: rgba(2, 132, 199, 0.14);
-      --theme-glow-2: rgba(236, 72, 153, 0.1);
+      --theme-glow-2: rgba(236, 72, 153, 0.09);
     }
     html.theme-light header.command-bar {
-      background: rgba(244, 246, 251, 0.88);
+      background: rgba(244, 246, 251, 0.9);
       border-bottom-color: rgba(15, 23, 42, 0.1);
     }
+    html.theme-light .brand-mark,
+    html.theme-light .band-title,
+    html.theme-light .podcast-title,
+    html.theme-light .webhub-title,
+    html.theme-light .webhub-sites strong,
+    html.theme-light .chan-name,
+    html.theme-light .dossier-title,
+    html.theme-light .contact-email-display,
+    html.theme-light .meta-val {
+      color: var(--text);
+    }
+    html.theme-light .archive-inline-link:hover {
+      color: var(--cyan);
+    }
+    html.theme-light .btn-ghost {
+      background: rgba(15, 23, 42, 0.04);
+      border-color: rgba(15, 23, 42, 0.18);
+      color: var(--text);
+    }
+    html.theme-light .btn-ghost:hover {
+      background: rgba(15, 23, 42, 0.09);
+      border-color: rgba(3, 105, 161, 0.42);
+      color: var(--text);
+    }
+    html.theme-light .dossier-contact .btn-primary-ghost {
+      border-color: rgba(3, 105, 161, 0.48);
+      color: var(--cyan);
+      background: rgba(3, 105, 161, 0.06);
+    }
+    html.theme-light .dossier-contact .btn-primary-ghost:hover {
+      background: var(--cyan);
+      color: #ffffff;
+    }
+    html.theme-light .dossier-kicker-ok { color: #047857; }
+    html.theme-light .meta-val-stack { color: #6d28d9; }
     html.theme-light .theme-toggle-btn,
     html.theme-light .cmd-trigger,
     html.theme-light .zerog-btn,
     html.theme-light .lens-control {
       background: rgba(15, 23, 42, 0.05);
-      border-color: rgba(15, 23, 42, 0.12);
+      border-color: rgba(15, 23, 42, 0.14);
       color: var(--text);
     }
     html.theme-light .theme-toggle-btn:hover,
     html.theme-light .cmd-trigger:hover,
     html.theme-light .zerog-btn:hover {
-      background: rgba(15, 23, 42, 0.09);
+      background: rgba(15, 23, 42, 0.1);
+      color: var(--text);
+    }
+    html.theme-light .zerog-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
     }
     html.theme-light .lens-btn { color: var(--text-secondary); }
     html.theme-light .lens-btn:hover { color: var(--text); }
@@ -1854,7 +1900,7 @@
       box-shadow: 0 4px 14px rgba(219, 39, 119, 0.25);
     }
     html.theme-light .profile-name {
-      background: linear-gradient(110deg, #0f172a 15%, #0369a1 75%, #0f172a 100%);
+      background: linear-gradient(110deg, #0f172a 15%, #0369a1 72%, #0f172a 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -1870,37 +1916,63 @@
         linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
     }
-    html.theme-light #scene3d { opacity: 0.25; }
+    html.theme-light #scene3d { opacity: 0.2; }
     html.theme-light .flagship-channel,
     html.theme-light .dock-cell,
     html.theme-light .dossier-resume,
     html.theme-light .dossier-contact,
-    html.theme-light .spot-card {
-      background: rgba(255, 255, 255, 0.92);
-      border-color: rgba(15, 23, 42, 0.12);
+    html.theme-light .spot-card,
+    html.theme-light .meta-strip {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: rgba(15, 23, 42, 0.13);
+      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.05);
     }
     html.theme-light .dock-cell:hover,
     html.theme-light .flagship-channel:hover {
       background: #ffffff;
-      border-color: rgba(2, 132, 199, 0.35);
+      border-color: rgba(3, 105, 161, 0.38);
     }
     html.theme-light .creative-dock {
-      background: rgba(241, 245, 249, 0.85);
-      border-color: rgba(15, 23, 42, 0.1);
+      background: rgba(241, 245, 249, 0.9);
+      border-color: rgba(15, 23, 42, 0.12);
     }
     html.theme-light .channel-row,
     html.theme-light .social-link-card,
     html.theme-light .quick-meta-pill {
       color: var(--text);
-      border-color: rgba(15, 23, 42, 0.12);
+      background: rgba(255, 255, 255, 0.9);
+      border-color: rgba(15, 23, 42, 0.13);
     }
+    html.theme-light .cmd-backdrop {
+      background: rgba(15, 23, 42, 0.38);
+    }
+    html.theme-light .cmd-modal,
     html.theme-light .cmd-dialog {
       background: #ffffff;
       color: var(--text);
-      border-color: rgba(15, 23, 42, 0.16);
+      border-color: rgba(15, 23, 42, 0.18);
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.18);
     }
     html.theme-light .cmd-input { color: var(--text); }
+    html.theme-light .cmd-item-name { color: var(--text); }
+    html.theme-light .cmd-item-cat { color: var(--cyan); }
+    html.theme-light .cmd-item:hover,
+    html.theme-light .cmd-item.selected {
+      background: rgba(3, 105, 161, 0.1);
+    }
+    html.theme-light #toast {
+      background: #0f172a;
+      color: #f8fafc;
+      border-color: #0369a1;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.25);
+    }
     html.theme-light .spotify-embed-wrap { background: #e2e8f0; }
+    .dossier-kicker-ok { color: #86efac; }
+    .meta-val-stack { color: #c4b5fd; }
+    .dossier-contact .btn-primary-ghost {
+      border-color: rgba(0, 210, 255, 0.45);
+      color: #ffffff;
+    }
 
     /* Mobile performance: lighten expensive blur passes & keep touch targets comfortable */
     @media (max-width: 720px) {
@@ -1998,7 +2070,7 @@
               <span class="meta-lbl">Data Engineering</span>
             </div>
             <div class="meta-cell">
-              <span class="meta-val" style="color: #c4b5fd;">Azure · Spark</span>
+              <span class="meta-val meta-val-stack">Azure · Spark</span>
               <span class="meta-lbl">Cloud Stack</span>
             </div>
             <div class="meta-cell">
@@ -2358,13 +2430,13 @@
 
         <div class="spot-card dossier-contact" data-persona="engineer">
           <div>
-            <div class="dossier-kicker" style="color: #86efac;">Coimbatore, India · Open to Roles</div>
+            <div class="dossier-kicker dossier-kicker-ok">Coimbatore, India · Open to Roles</div>
             <div class="dossier-title">Direct Contact</div>
             <div class="contact-email-display">ugesh.be@gmail.com</div>
           </div>
 
           <div class="contact-btn-row">
-            <a href="mailto:ugesh.be@gmail.com" class="btn-ghost" style="border-color: rgba(0, 210, 255, 0.45); color: #ffffff;">
+            <a href="mailto:ugesh.be@gmail.com" class="btn-ghost btn-primary-ghost">
               Send Email →
             </a>
             <button type="button" class="btn-ghost" onclick="copyEmail()">

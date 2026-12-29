@@ -11,14 +11,14 @@
   const finePointer =
     window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  // ── 1. 3D Book Page-Turn Transition with Studio Camera Movement ──
-  const CHAPTERS = {
-    home: { order: 0, num: 'INDEX', folio: 'Cover', title: 'Ugesh Ragavan', sub: 'Portfolio Hub' },
-    engineer: { order: 1, num: 'CHAPTER 01', folio: '01 · Engineer', title: 'Engineer', sub: 'Data & Cloud Systems' },
-    creator: { order: 2, num: 'CHAPTER 02', folio: '02 · Creator', title: 'Creator OS', sub: 'Film, Art & Music' }
+  // ── 1. Origin-Aware Radial Spotlight Page Transition (GPU-scaled, ~0.45s) ──
+  const DEST_TITLES = {
+    home: 'Ugesh Ragavan',
+    engineer: 'Engineer',
+    creator: 'Creator OS'
   };
 
-  function detectChapter(urlLike) {
+  function detectDest(urlLike) {
     const s = String(urlLike || '').toLowerCase();
     if (s.includes('engineer.html')) return 'engineer';
     if (s.includes('creator.html')) return 'creator';
@@ -26,60 +26,33 @@
     return 'home';
   }
 
-  const currentChapter = detectChapter(window.location.pathname);
-
   const veil = document.createElement('div');
   veil.id = 'fx-page-veil';
   veil.setAttribute('aria-hidden', 'true');
   veil.innerHTML =
-    '<div class="fx-book-desk"></div>' +
-    '<div class="fx-book-camera">' +
-    '<div class="fx-book-under">' +
-    '<div class="fx-book-under-paper"></div>' +
-    '<div class="fx-book-cast-shadow"></div>' +
-    '<div class="fx-book-spine-gutter"></div>' +
-    '<div class="fx-chapter-spread">' +
-    '<div class="fx-chapter-num"></div>' +
-    '<div class="fx-chapter-rule"></div>' +
-    '<div class="fx-chapter-title"></div>' +
-    '<div class="fx-chapter-sub"></div>' +
-    '</div>' +
-    '</div>' +
-    '<div class="fx-book-leaf fx-book-leaf--trail2"></div>' +
-    '<div class="fx-book-leaf fx-book-leaf--trail1"></div>' +
-    '<div class="fx-book-leaf fx-book-leaf--hero">' +
-    '<div class="fx-leaf-face fx-leaf-front">' +
-    '<div class="fx-leaf-grain"></div>' +
-    '<div class="fx-leaf-sheen"></div>' +
-    '<div class="fx-leaf-edge-tint"></div>' +
-    '<div class="fx-leaf-folio fx-leaf-folio--from"></div>' +
-    '</div>' +
-    '<div class="fx-leaf-face fx-leaf-back">' +
-    '<div class="fx-leaf-grain"></div>' +
-    '<div class="fx-leaf-back-sheen"></div>' +
-    '<div class="fx-leaf-folio fx-leaf-folio--to"></div>' +
-    '</div>' +
-    '</div>' +
-    '</div>';
+    '<div class="fx-spotlight-disc"></div>' +
+    '<div class="fx-spotlight-hold"></div>' +
+    '<div class="fx-spotlight-title"></div>';
 
-  const chNum = veil.querySelector('.fx-chapter-num');
-  const chTitle = veil.querySelector('.fx-chapter-title');
-  const chSub = veil.querySelector('.fx-chapter-sub');
-  const folioFrom = veil.querySelector('.fx-leaf-folio--from');
-  const folioTo = veil.querySelector('.fx-leaf-folio--to');
+  const disc = veil.querySelector('.fx-spotlight-disc');
+  const titleEl = veil.querySelector('.fx-spotlight-title');
 
-  function applyBookMeta(fromKey, destKey, dirOverride) {
-    const fromMeta = CHAPTERS[fromKey] || CHAPTERS.home;
-    const toMeta = CHAPTERS[destKey] || CHAPTERS.home;
-    const dir = dirOverride || (toMeta.order >= fromMeta.order ? 'fwd' : 'back');
+  function applyDestMeta(destKey) {
     veil.setAttribute('data-dest', destKey);
-    veil.setAttribute('data-dir', dir);
-    if (chNum) chNum.textContent = toMeta.num;
-    if (chTitle) chTitle.textContent = toMeta.title;
-    if (chSub) chSub.textContent = toMeta.sub;
-    if (folioFrom) folioFrom.textContent = fromMeta.folio;
-    if (folioTo) folioTo.textContent = toMeta.folio;
-    return dir;
+    if (titleEl) titleEl.textContent = DEST_TITLES[destKey] || DEST_TITLES.home;
+  }
+
+  function placeSpotlight(x, y) {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const cx = Number.isFinite(x) ? x : vw / 2;
+    const cy = Number.isFinite(y) ? y : vh / 2;
+    const maxR = Math.hypot(Math.max(cx, vw - cx), Math.max(cy, vh - cy));
+    const diameter = Math.ceil(maxR * 2) + 12;
+    disc.style.width = diameter + 'px';
+    disc.style.height = diameter + 'px';
+    disc.style.left = Math.round(cx - diameter / 2) + 'px';
+    disc.style.top = Math.round(cy - diameter / 2) + 'px';
   }
 
   function resetVeil() {
@@ -89,7 +62,7 @@
   if (!prefersReduced) {
     document.body.appendChild(veil);
 
-    // Arrival handoff: camera dollies smoothly into the opened page
+    // Arrival release: match solid spotlight backdrop immediately, then gently lift away
     let pending = null;
     try {
       const raw = sessionStorage.getItem('ugesh-fx-dest');
@@ -103,15 +76,15 @@
     } catch (_) {}
 
     if (pending) {
-      applyBookMeta(pending.from || 'home', pending.dest, pending.dir || 'fwd');
+      applyDestMeta(pending.dest);
       veil.classList.add('is-instant', 'is-entering', 'is-active');
       void veil.offsetWidth;
       requestAnimationFrame(() => {
         veil.classList.remove('is-instant');
         setTimeout(() => {
           veil.classList.add('is-opening');
-          setTimeout(resetVeil, 680);
-        }, 120);
+          setTimeout(resetVeil, 520);
+        }, 70);
       });
     }
 
@@ -132,13 +105,23 @@
         if (destUrl.origin !== window.location.origin) return;
         if (destUrl.pathname === window.location.pathname && destUrl.search === window.location.search) return;
 
-        const destKey = detectChapter(destUrl.pathname);
+        // Capture exact click origin (fallback to link center for keyboard activation)
+        let ox = e.clientX;
+        let oy = e.clientY;
+        if (e.detail === 0 || (ox === 0 && oy === 0)) {
+          const rect = link.getBoundingClientRect();
+          ox = rect.left + rect.width / 2;
+          oy = rect.top + rect.height / 2;
+        }
+
+        const destKey = detectDest(destUrl.pathname);
         e.preventDefault();
-        const dir = applyBookMeta(currentChapter, destKey);
+        applyDestMeta(destKey);
+        placeSpotlight(ox, oy);
         try {
           sessionStorage.setItem(
             'ugesh-fx-dest',
-            JSON.stringify({ from: currentChapter, dest: destKey, dir, ts: Date.now() })
+            JSON.stringify({ dest: destKey, x: ox, y: oy, ts: Date.now() })
           );
         } catch (_) {}
 
@@ -149,8 +132,8 @@
 
         setTimeout(() => {
           window.location.href = destUrl.href;
-        }, 680);
-        setTimeout(resetVeil, 2600);
+        }, 440);
+        setTimeout(resetVeil, 2200);
       } catch (_) {}
     });
   }

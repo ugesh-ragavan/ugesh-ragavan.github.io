@@ -1859,27 +1859,54 @@
       --bg: #f6f8fc;
       --surface: #ffffff;
       --surface-2: #edf2f9;
-      --border: rgba(15, 23, 42, 0.11);
-      --border-strong: rgba(15, 23, 42, 0.22);
+      --border: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(15, 23, 42, 0.24);
       --accent: #1d4ed8;
       --accent-soft: #0369a1;
       --text: #0f172a;
       --text-secondary: #334155;
-      --text-muted: #52607a;
+      --text-muted: #475569;
       --success: #047857;
       --warn: #b45309;
       --danger: #b91c1c;
     }
     html.theme-light header.topbar {
-      background: rgba(246, 248, 252, 0.9);
+      background: rgba(246, 248, 252, 0.92);
       border-bottom-color: rgba(15, 23, 42, 0.1);
     }
-    html.theme-light .theme-toggle-btn {
-      background: rgba(15, 23, 42, 0.04);
-      border-color: rgba(15, 23, 42, 0.14);
+    html.theme-light .hero-title,
+    html.theme-light .metric-val,
+    html.theme-light .section-title,
+    html.theme-light .node-name,
+    html.theme-light .inspector-title,
+    html.theme-light .domain-title,
+    html.theme-light .tl-org,
+    html.theme-light .tl-hl-title,
+    html.theme-light .proj-title,
+    html.theme-light .contact-email-val,
+    html.theme-light .fact-val,
+    html.theme-light .drawer-heading {
       color: var(--text);
     }
-    html.theme-light .theme-toggle-btn:hover { background: rgba(15, 23, 42, 0.09); }
+    html.theme-light .sep { color: rgba(15, 23, 42, 0.35); }
+    html.theme-light .footer-links a:hover { color: var(--text); }
+    html.theme-light .proj-link:hover { color: var(--accent); }
+    html.theme-light .cmd-btn {
+      background: #ffffff;
+      color: var(--text-secondary);
+      border-color: rgba(15, 23, 42, 0.16);
+    }
+    html.theme-light .cmd-btn:hover {
+      border-color: var(--accent-soft);
+      color: var(--text);
+      background: var(--surface-2);
+    }
+    html.theme-light .theme-toggle-btn {
+      background: rgba(15, 23, 42, 0.05);
+      border-color: rgba(15, 23, 42, 0.15);
+      color: var(--text);
+    }
+    html.theme-light .theme-toggle-btn:hover { background: rgba(15, 23, 42, 0.1); }
     html.theme-light .mobile-drawer {
       background: #ffffff;
       border-bottom-color: rgba(15, 23, 42, 0.12);
@@ -1888,27 +1915,71 @@
       background: linear-gradient(180deg, #f8fafc 0%, #eef2f9 100%);
       border-color: rgba(15, 23, 42, 0.12);
     }
+    /* Keep code workbench & terminal crisp dark IDE surfaces inside light mode */
     html.theme-light .inspector-workbench,
     html.theme-light .console-box {
       background: #0f172a;
       color: #e2e8f0;
-      border-color: rgba(15, 23, 42, 0.2);
+      border-color: rgba(15, 23, 42, 0.22);
+    }
+    html.theme-light .inspector-workbench .workbench-bar {
+      background: #1e293b;
+      border-bottom-color: rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+    }
+    html.theme-light .inspector-workbench .workbench-bar .copy-code-btn {
+      color: #e2e8f0;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    html.theme-light .inspector-workbench .workbench-bar .copy-code-btn:hover {
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+    html.theme-light .inspector-workbench .copy-code-btn,
+    html.theme-light .inspector-workbench .wb-tab {
+      color: #cbd5e1;
+    }
+    html.theme-light .inspector-workbench .wb-tab.active {
+      color: #ffffff;
+      border-bottom-color: #38bdf8;
+    }
+    html.theme-light .inspector-workbench .table-meta {
+      color: #94a3b8;
+    }
+    html.theme-light .console-box .console-top {
+      background: #1e293b;
+      border-bottom-color: rgba(255, 255, 255, 0.1);
+    }
+    html.theme-light .console-box .console-host { color: #cbd5e1; }
+    html.theme-light .console-box .term-prompt { color: #38bdf8; }
+    html.theme-light .console-box .console-input { color: #f8fafc; }
+    html.theme-light .console-box .console-input::placeholder { color: #94a3b8; }
+    html.theme-light .console-box .cmd-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    html.theme-light .console-box .cmd-btn:hover {
+      background: rgba(56, 189, 248, 0.18);
+      color: #ffffff;
+      border-color: #38bdf8;
     }
     html.theme-light .console-form {
       background: #1e293b;
+      border-top-color: rgba(255, 255, 255, 0.1);
     }
     html.theme-light .field textarea,
     html.theme-light .field input,
     html.theme-light .field select {
       background: #ffffff;
       color: #0f172a;
-      border-color: rgba(15, 23, 42, 0.18);
+      border-color: rgba(15, 23, 42, 0.2);
     }
     html.theme-light .sphere-status,
     html.theme-light .sphere-hint {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.94);
       color: #0f172a;
-      border-color: rgba(15, 23, 42, 0.12);
+      border-color: rgba(15, 23, 42, 0.14);
     }
     html.theme-light .sphere-boost-btn {
       background: #0f172a;
@@ -1917,20 +1988,26 @@
     html.theme-light .drawer-panel {
       background: #ffffff;
       color: var(--text);
-      border-left-color: rgba(15, 23, 42, 0.12);
+      border-left-color: rgba(15, 23, 42, 0.14);
+    }
+    html.theme-light .drawer-close {
+      color: var(--text);
+      border-color: rgba(15, 23, 42, 0.16);
+      background: rgba(15, 23, 42, 0.04);
     }
     html.theme-light #toast {
       background: #0f172a;
       color: #f8fafc;
     }
     html.theme-light .bg-subtle-grid {
-      opacity: 0.4;
+      opacity: 0.35;
     }
-    html.theme-light #ambient-canvas { opacity: 0.35; }
+    html.theme-light #ambient-canvas { opacity: 0.28; }
     /* Keep dark text scrim over portrait photo so overlay text stays crisp */
     html.theme-light .hero-portrait-scrim {
       background: linear-gradient(to top, rgba(6, 8, 13, 0.92) 0%, rgba(6, 8, 13, 0.42) 55%, transparent 100%);
     }
+    .drawer-heading { color: #ffffff; }
 
     @media (max-width: 820px) {
       header.topbar,
@@ -2639,7 +2716,7 @@
       <div class="drawer-head">
         <div>
           <div style="font-size: 0.74rem; color: var(--accent-soft); font-weight: 600;">Fast Track</div>
-          <h3 style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: #fff;">Recruiter Summary</h3>
+          <h3 class="drawer-heading" style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 700;">Recruiter Summary</h3>
         </div>
         <button type="button" class="drawer-close" aria-label="Close drawer" onclick="toggleRecruiterDrawer()">✕</button>
       </div>
@@ -2647,7 +2724,7 @@
       <div class="drawer-profile">
         <img src="../images/Ugesh/ugesh_working.jpg" alt="Ugesh Ragavan" />
         <div>
-          <div style="font-family: var(--font-display); font-size: 1.06rem; font-weight: 700; color: #fff;">Ugesh Ragavan</div>
+          <div class="drawer-heading" style="font-family: var(--font-display); font-size: 1.06rem; font-weight: 700;">Ugesh Ragavan</div>
           <div style="font-size: 0.82rem; color: var(--text-secondary);">Data Engineer · Cognizant</div>
         </div>
       </div>
@@ -2662,7 +2739,7 @@
       </dl>
 
       <div>
-        <div style="font-size: 0.78rem; font-weight: 600; color: #fff;">Core Stack</div>
+        <div class="drawer-heading" style="font-size: 0.78rem; font-weight: 600;">Core Stack</div>
         <p class="drawer-stack-text">
           Azure Databricks · Azure Data Factory · PySpark · Delta Lake · ADLS Gen2 · Spark SQL · Azure SQL · Apache Airflow · Power BI · Antigravity · Deployment &amp; CI/CD
         </p>
