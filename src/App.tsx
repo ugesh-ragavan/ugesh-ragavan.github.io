@@ -1,12 +1,19 @@
+import {useEffect} from 'react';
+
 export default function App() {
+  useEffect(() => {
+    window.location.replace('./home.html');
+  }, []);
+
   return (
-    <main className="h-screen w-screen overflow-hidden bg-[#090c15]">
-      <iframe
-        src="./home.html"
-        title="Ugesh Ragavan — Official Portfolio & Bio Links"
-        className="block h-full w-full border-0"
-        allow="autoplay; clipboard-write; fullscreen"
-      />
+    <main className="flex h-screen w-screen flex-col items-center justify-center bg-[#090c15] text-[#f8fafc]">
+      <p className="text-sm text-[#a8b5cb]">
+        Redirecting to{' '}
+        <a href="./home.html" className="text-[#00d2ff] underline">
+          Ugesh Ragavan — Portfolio Hub
+        </a>
+        …
+      </p>
     </main>
   );
 }

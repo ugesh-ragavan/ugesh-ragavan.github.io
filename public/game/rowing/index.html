@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
+      "three/": "https://esm.sh/three@^0.185.1/",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
+    }
+  }
+  </script>
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="author" content="Ugesh Ragavan (Scene base: Grant Jenkins)" />
+  <meta
+    name="description"
+    content="Interactive playable 3D Three.js rowing boat game in a tranquil lagoon. Row with WASD/arrows, boost with Space, collect golden lotus lanterns, and explore the islands."
+  />
+
+  <title>3D Rowing Boat — Interactive Lagoon Game · Ugesh OS</title>
+  <link rel="icon" type="image/png" href="../../images/fav.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <canvas id="scene"></canvas>
+
+  <!-- Top-left Title & Back Navigation -->
+  <div class="hud">
+    <div class="nav-row">
+      <a class="nav-pill" href="../../Portfolio/Creator.html">← Creator OS</a>
+      <a class="nav-pill ghost" href="../../home.html">Hub</a>
+    </div>
+    <div class="eyebrow">Interactive 3D · THREE.js</div>
+    <h1>Rowing Lagoon</h1>
+    <p class="controls-hint">
+      <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or Arrows to row &amp; steer ·
+      <kbd>Space</kbd> boost · Drag to orbit
+    </p>
+  </div>
+
+  <!-- Top-right Stats & Controls -->
+  <div class="hud-right">
+    <div class="score-panel" aria-live="polite">
+      <div class="score-block">
+        <span class="score-label">LANTERNS</span>
+        <span class="score-value"><span id="scoreValue">0</span><small>/10</small></span>
+      </div>
+      <div class="score-divider"></div>
+      <div class="score-block">
+        <span class="score-label">LAPS</span>
+        <span class="score-value" id="lapValue">0</span>
+      </div>
+      <div class="score-divider"></div>
+      <div class="score-block">
+        <span class="score-label">TIME</span>
+        <span class="score-value mono" id="timeValue">0:00</span>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <button id="modeButton" class="tool-button active" type="button" title="Toggle Play Mode / Auto Cruise">
+        🎮 Play Mode
+      </button>
+      <button id="cameraButton" class="tool-button active" type="button" title="Toggle Follow Camera (C)">
+        🎥 Follow Cam
+      </button>
+      <button id="resetButton" class="tool-button" type="button" title="Reset boat and lanterns (R)">
+        ↺ Reset
+      </button>
+      <button id="fullscreenButton" class="fullscreen-button" type="button" aria-label="View full screen" title="View full screen">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Touch Controls for Mobile / Tablet -->
+  <div class="touch-controls" aria-label="Touch steering controls">
+    <div class="touch-row">
+      <button class="touch-btn" data-key="up" aria-label="Row forward">▲</button>
+    </div>
+    <div class="touch-row">
+      <button class="touch-btn" data-key="left" aria-label="Steer left">◀</button>
+      <button class="touch-btn" data-key="down" aria-label="Reverse">▼</button>
+      <button class="touch-btn" data-key="right" aria-label="Steer right">▶</button>
+    </div>
+    <div class="touch-row">
+      <button class="touch-btn boost" data-key="boost" aria-label="Boost">⚡ Boost</button>
+    </div>
+  </div>
+
+  <div class="credit-note">Scene base: Grant Jenkins · Game mode: Ugesh Ragavan</div>
+
+  <script type="module" src="./script.js"></script>
+</body>
+</html>

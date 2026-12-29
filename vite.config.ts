@@ -26,6 +26,11 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+          // Serve home.html directly as dist/index.html so GitHub Pages has no iframe wrapper
+          const homeHtml = path.resolve(__dirname, 'public/home.html');
+          if (fs.existsSync(distDir) && fs.existsSync(homeHtml)) {
+            fs.copyFileSync(homeHtml, path.resolve(distDir, 'index.html'));
+          }
         },
       },
     ],

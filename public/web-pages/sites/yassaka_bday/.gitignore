@@ -1,9 +1,0 @@
-node_modules/
-build/
-# dist is deliberately tracked for GitHub Pages static hosting
-# dist/
-coverage/
-.DS_Store
-*.log
-.env*
-!.env.example

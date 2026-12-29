@@ -11,11 +11,11 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Ugesh OS — Creative Suite Portfolio · Ugesh Ragavan">
   <meta property="og:description" content="Interactive desktop-style creative portfolio: acrylic art, photography, books, poetry, singing, podcast, films, and web experiments.">
-  <meta property="og:image" content="../images/fav_icon.jpg">
+  <meta property="og:image" content="https://ugesh-ragavan.github.io/images/fav_icon.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ugesh OS — Creative Suite Portfolio · Ugesh Ragavan">
   <meta name="twitter:description" content="Interactive desktop-style creative portfolio: acrylic art, photography, books, poetry, singing, podcast, films, and web experiments.">
-  <meta name="twitter:image" content="../images/fav_icon.jpg">
+  <meta name="twitter:image" content="https://ugesh-ragavan.github.io/images/fav_icon.jpg">
   <link rel="icon" type="image/png" sizes="32x32" href="../images/fav-32.png">
   <link rel="icon" type="image/png" sizes="256x256" href="../images/fav.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
@@ -258,7 +258,7 @@
       background-image: 
         radial-gradient(circle at 85% 15%, rgba(0, 120, 212, 0.2) 0%, transparent 45%),
         radial-gradient(circle at 15% 85%, rgba(168, 85, 247, 0.18) 0%, transparent 45%),
-        url('../images/Ugesh/ug-cartoon-wallpaper.png');
+        url('../images/Ugesh/ug-cartoon-wallpaper.webp');
       background-size: auto, auto, cover;
       background-position: center, center, 22% center;
       background-repeat: no-repeat;
@@ -2074,6 +2074,12 @@
         <div class="desktop-icon-label">Arcade Lab</div>
       </div>
 
+      <a href="../game/rowing/index.html" target="_blank" rel="noopener noreferrer" class="desktop-icon" onclick="selectIcon(this, event)">
+        <div class="desktop-icon-img">🚣</div>
+        <div class="desktop-icon-label">Rowing Lagoon 3D</div>
+        <span class="desktop-icon-badge">Play 3D</span>
+      </a>
+
       <!-- Shortcut: Contact Ugesh -->
       <div class="desktop-icon" ondblclick="openApp('win-mail')" onclick="selectIcon(this, event)">
         <div class="desktop-icon-img">✉️</div>
@@ -2122,7 +2128,7 @@
           <div class="spotify-widget-title">Ugesh's Spotify Podcast</div>
         </div>
         <div class="spotify-track-box">
-          <img src="../images/8wba.jpg" alt="Spotify Podcast Cover" class="spotify-track-thumb">
+          <img src="../images/8wba.webp" alt="Spotify Podcast Cover" class="spotify-track-thumb">
           <div class="spotify-track-details">
             <div class="spotify-track-name">Official Podcast Series</div>
             <div class="spotify-artist-name">Hosted by Ugesh Ragavan</div>
@@ -2383,6 +2389,18 @@
     <div class="window-body-content">
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
         
+        <a href="../game/rowing/index.html" target="_blank" rel="noopener noreferrer" style="background:linear-gradient(135deg, rgba(16,185,129,0.16) 0%, rgba(6,182,212,0.18) 100%); border:1px solid rgba(52,211,153,0.45); border-radius:var(--radius-md); padding:16px; text-decoration:none; color:var(--text-main); display:flex; align-items:center; gap:14px; transition:transform 0.2s;">
+          <div style="font-size:2.4rem;">🚣</div>
+          <div>
+            <div style="font-size:1rem; font-weight:800; display:flex; align-items:center; gap:6px;">
+              <span>Rowing Lagoon</span>
+              <span style="font-size:0.6rem; background:rgba(52,211,153,0.22); border:1px solid rgba(52,211,153,0.5); padding:1px 6px; border-radius:10px; color:#6ee7b7;">NEW 3D</span>
+            </div>
+            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Playable Three.js rowing boat &amp; lantern hunt</div>
+            <span style="font-size:0.72rem; color:#34d399; font-weight:700; margin-top:4px; display:inline-block;">Play 3D Game ↗</span>
+          </div>
+        </a>
+
         <a href="../game/ninja/ninja.html" target="_blank" style="background:rgba(255,255,255,0.06); border:1px solid var(--mica-border); border-radius:var(--radius-md); padding:16px; text-decoration:none; color:var(--text-main); display:flex; align-items:center; gap:14px; transition:transform 0.2s;">
           <div style="font-size:2.4rem;">🥷</div>
           <div>
@@ -2523,7 +2541,7 @@
           <h4 style="font-size:0.85rem; font-weight:800; margin-bottom:10px;">🖼️ Choose Desktop Wallpaper:</h4>
           <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:10px;">
             <div onclick="setWallpaper('ug-cartoon')" style="cursor:pointer; border:2px solid var(--win11-blue); border-radius:var(--radius-sm); overflow:hidden; text-align:center;">
-              <img src="../images/Ugesh/ug-cartoon-wallpaper.png" style="width:100%; height:70px; object-fit:cover; display:block;" alt="Ug Cartoon">
+              <img src="../images/Ugesh/ug-cartoon-wallpaper.webp" style="width:100%; height:70px; object-fit:cover; display:block;" alt="Ug Cartoon">
               <span style="font-size:0.68rem; font-weight:700; padding:4px 0; display:block;">Ug Cartoon</span>
             </div>
             <div onclick="setWallpaper('bloom-dark')" style="cursor:pointer; border:1px solid var(--mica-border); border-radius:var(--radius-sm); overflow:hidden; text-align:center;">
@@ -3525,7 +3543,7 @@ THE CREATOR MANIFESTO
         desktop.style.backgroundImage = `
           radial-gradient(circle at 85% 15%, rgba(0, 120, 212, 0.2) 0%, transparent 45%),
           radial-gradient(circle at 15% 85%, rgba(168, 85, 247, 0.18) 0%, transparent 45%),
-          url('../images/Ugesh/ug-cartoon-wallpaper.png')
+          url('../images/Ugesh/ug-cartoon-wallpaper.webp')
         `;
       } else if (type === 'bloom-dark') {
         desktop.style.backgroundImage = `
